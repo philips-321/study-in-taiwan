@@ -3,32 +3,32 @@
   "version": 1,
   "source": "daily collector snapshots merged by screening_id",
   "parser_version": "canonical-converter-v1",
-  "screening_rows": 58019,
+  "screening_rows": 58216,
   "unresolved_rows": 0,
   "partitions": {
     "2026-01": 2,
     "2026-10": 8347,
-    "2026-11": 42354,
-    "2026-12": 7001,
+    "2026-11": 42386,
+    "2026-12": 7166,
     "2027-01": 215,
     "2027-02": 100
   },
   "migration_status": "active",
   "public_view": {
     "window_days": 30,
-    "generated_as_of": "2026-11-28",
-    "rows": 9610,
-    "excluded_by_window": 46365,
-    "excluded_stale_status_rows": 208,
-    "excluded_stale_fallback_rows": 1836,
+    "generated_as_of": "2026-11-29",
+    "rows": 8382,
+    "excluded_by_window": 47956,
+    "excluded_stale_status_rows": 171,
+    "excluded_stale_fallback_rows": 1707,
     "excluded_stale_fallback_by_source": {
-      "vieshow-official-browser": 1801,
+      "vieshow-official-browser": 1672,
       "showtimes-official-api": 35
     },
     "fallback_max_age_hours": 168,
-    "sha256": "f1447c124971ab1be5a129925ae0292e6a143065880dcfe626556afc3e417fd6"
+    "sha256": "795c108aeaa3be3f766ad4a01d8db26a7eb960decd3c3dc4e74f4297d885e85f"
   },
-  "updated_at": "2026-11-28T01:30:22.592Z",
+  "updated_at": "2026-11-28T23:44:56.581Z",
   "movie_registry": {
     "file": "movie-registry.jsonl",
     "unique_films": 356,
@@ -42,19 +42,19 @@
     "official_poster_matches_this_run": 0,
     "poster_lookups_deferred": 0,
     "ambiguous_poster_matches": 5,
-    "last_poster_sync_at": "2026-11-28T01:30:22.592Z"
+    "last_poster_sync_at": "2026-11-28T23:44:56.581Z"
   },
   "generated_at": "2026-11-01T19:41:30.407Z",
   "schedule_reconciliation": {
-    "checked_at": "2026-11-28T01:30:21.727Z",
-    "as_of": "2026-11-28",
+    "checked_at": "2026-11-28T23:44:55.661Z",
+    "as_of": "2026-11-29",
     "window_days": 30,
-    "stale_marked_this_run": 58,
-    "stale_screenings_in_window": 208,
-    "pending_candidates": 128,
-    "fresh_snapshot_rows": 9746,
-    "last_known_good_rows": 1819,
-    "scopes_without_fresh_evidence": 108,
+    "stale_marked_this_run": 34,
+    "stale_screenings_in_window": 171,
+    "pending_candidates": 48,
+    "fresh_snapshot_rows": 9465,
+    "last_known_good_rows": 1680,
+    "scopes_without_fresh_evidence": 109,
     "policy": "A screening is marked stale only after it is absent from two consecutive Taiwan-day snapshots in which the same source, cinema, and date scope still returns fresh rows. Stale rows remain archived and are excluded from the public view."
   }
 }

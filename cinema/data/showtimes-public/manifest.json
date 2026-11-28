@@ -1,50 +1,33 @@
 {
   "schema": "public-window-report",
-  "as_of": "2026-11-28",
+  "as_of": "2026-11-29",
   "days": 30,
-  "end_date": "2026-12-28",
-  "generated_at": "2026-11-28T01:30:26.606Z",
-  "input_rows": 58019,
-  "public_rows": 9610,
-  "excluded_by_window": 46365,
-  "excluded_stale_status_rows": 208,
-  "excluded_stale_fallback_rows": 1836,
+  "end_date": "2026-12-29",
+  "generated_at": "2026-11-28T23:45:01.228Z",
+  "input_rows": 58216,
+  "public_rows": 8382,
+  "excluded_by_window": 47956,
+  "excluded_stale_status_rows": 171,
+  "excluded_stale_fallback_rows": 1707,
   "excluded_stale_fallback_by_source": {
-    "vieshow-official-browser": 1801,
+    "vieshow-official-browser": 1672,
     "showtimes-official-api": 35
   },
   "fallback_max_age_hours": 168,
-  "files": 189,
-  "sha256": "f1447c124971ab1be5a129925ae0292e6a143065880dcfe626556afc3e417fd6",
+  "files": 183,
+  "sha256": "795c108aeaa3be3f766ad4a01d8db26a7eb960decd3c3dc4e74f4297d885e85f",
   "showtimes_index": {
-    "2026-11-28": {
-      "total": 1408,
-      "cities": {
-        "taipei": 338,
-        "taichung": 234,
-        "new-taipei": 288,
-        "keelung": 45,
-        "kaohsiung": 249,
-        "pingtung": 37,
-        "taitung": 38,
-        "taoyuan": 47,
-        "chiayi-city": 52,
-        "hualien": 45,
-        "tainan": 18,
-        "yunlin": 17
-      }
-    },
     "2026-11-30": {
-      "total": 1359,
+      "total": 1347,
       "cities": {
         "new-taipei": 264,
-        "taipei": 351,
-        "taichung": 231,
+        "taipei": 329,
+        "taichung": 237,
         "tainan": 18,
         "kaohsiung": 211,
         "pingtung": 38,
         "taoyuan": 46,
-        "chiayi-city": 55,
+        "chiayi-city": 59,
         "keelung": 45,
         "yunlin": 17,
         "hualien": 45,
@@ -52,17 +35,17 @@
       }
     },
     "2026-11-29": {
-      "total": 1375,
+      "total": 1392,
       "cities": {
         "taipei": 326,
         "new-taipei": 276,
         "kaohsiung": 244,
         "keelung": 45,
         "taoyuan": 47,
-        "taichung": 233,
+        "taichung": 241,
         "hualien": 45,
         "yunlin": 15,
-        "chiayi-city": 49,
+        "chiayi-city": 58,
         "pingtung": 38,
         "taitung": 38,
         "tainan": 18,
@@ -85,13 +68,13 @@
       }
     },
     "2026-12-03": {
-      "total": 1350,
+      "total": 1358,
       "cities": {
-        "taipei": 322,
-        "new-taipei": 265,
-        "taichung": 233,
-        "kaohsiung": 229,
-        "chiayi-city": 53,
+        "taipei": 314,
+        "new-taipei": 266,
+        "taichung": 240,
+        "kaohsiung": 231,
+        "chiayi-city": 59,
         "hualien": 45,
         "keelung": 45,
         "taoyuan": 46,
@@ -102,16 +85,16 @@
       }
     },
     "2026-12-01": {
-      "total": 1367,
+      "total": 1383,
       "cities": {
-        "taichung": 233,
-        "kaohsiung": 227,
+        "taichung": 240,
+        "kaohsiung": 231,
         "taitung": 38,
-        "new-taipei": 279,
+        "new-taipei": 280,
         "taipei": 325,
         "pingtung": 38,
         "taoyuan": 46,
-        "chiayi-city": 55,
+        "chiayi-city": 59,
         "yunlin": 17,
         "hualien": 45,
         "keelung": 45,
@@ -149,16 +132,16 @@
       }
     },
     "2026-12-02": {
-      "total": 1358,
+      "total": 1371,
       "cities": {
-        "taipei": 333,
-        "chiayi-city": 53,
+        "taipei": 329,
+        "chiayi-city": 57,
         "keelung": 45,
         "tainan": 18,
         "hualien": 44,
-        "kaohsiung": 229,
-        "new-taipei": 264,
-        "taichung": 233,
+        "kaohsiung": 234,
+        "new-taipei": 265,
+        "taichung": 240,
         "taoyuan": 46,
         "taitung": 38,
         "yunlin": 17,
@@ -249,10 +232,10 @@
       }
     },
     "2026-12-05": {
-      "total": 25,
+      "total": 79,
       "cities": {
-        "new-taipei": 4,
-        "kaohsiung": 19,
+        "new-taipei": 20,
+        "kaohsiung": 57,
         "taipei": 2
       }
     },
@@ -288,11 +271,12 @@
       }
     },
     "2026-12-04": {
-      "total": 27,
+      "total": 89,
       "cities": {
         "kaohsiung": 15,
         "taipei": 11,
-        "new-taipei": 1
+        "taoyuan": 46,
+        "new-taipei": 17
       }
     },
     "2026-12-26": {
@@ -324,6 +308,16 @@
         "new-taipei": 1
       }
     },
+    "2026-12-29": {
+      "total": 22,
+      "cities": {
+        "kaohsiung": 16,
+        "taipei": 3,
+        "taichung": 1,
+        "new-taipei": 1,
+        "chiayi-city": 1
+      }
+    },
     "2026-12-13": {
       "total": 27,
       "cities": {
@@ -348,7 +342,7 @@
     }
   },
   "coverage": {
-    "showtime_rows": 9610,
-    "explicit_subtitle_rows": 160
+    "showtime_rows": 8382,
+    "explicit_subtitle_rows": 132
   }
 }
