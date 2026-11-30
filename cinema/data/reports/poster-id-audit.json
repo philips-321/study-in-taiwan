@@ -1,57 +1,37 @@
 {
   "schema": "cinema-poster-id-audit",
-  "generated_at": "2026-11-28T23:45:01.808Z",
+  "generated_at": "2026-11-30T00:25:30.497Z",
   "public_window": {
-    "as_of": "2026-11-29",
-    "end_date": "2026-12-29",
-    "rows": 8382,
-    "expected_rows": 8382
+    "as_of": "2026-11-30",
+    "end_date": "2026-12-30",
+    "rows": 7039,
+    "expected_rows": 7039
   },
   "ids": {
-    "active_movies": 201,
+    "active_movies": 171,
     "missing_movie_references": [],
     "missing_movie_reference_samples_capped_at": 200,
     "unknown_non_moc_cinema_references": [],
     "unknown_cinema_samples_capped_at": 200
   },
   "posters": {
-    "active_movies": 201,
-    "available": 169,
-    "missing": 32,
+    "active_movies": 171,
+    "available": 143,
+    "missing": 28,
     "canonical_registry": {
-      "unique_active_films": 159,
-      "poster_yes": 123,
-      "poster_no": 36,
+      "unique_active_films": 143,
+      "poster_yes": 111,
+      "poster_no": 32,
       "fetch_states": {
         "ambiguous": 5,
         "cooldown": 3,
-        "found_manual": 61,
+        "found_manual": 51,
         "found_official": 14,
-        "not_found": 28,
-        "reused": 48
+        "not_found": 24,
+        "reused": 46
       }
     },
     "missing_movies": [
-      {
-        "movie_id": "m_a0365cd6725d",
-        "movie_title": "2026年11月【和美鎮立圖書館-電影欣賞】"
-      },
-      {
-        "movie_id": "m_d91a2691e99c",
-        "movie_title": "完美家庭風暴 (搶先看)"
-      },
-      {
-        "movie_id": "m_b24275a31af3",
-        "movie_title": "（限定場）黑球"
-      },
-      {
-        "movie_id": "m_c39fa9c51e19",
-        "movie_title": "燕尾蝶 4K全新修復版 (搶先看)"
-      },
-      {
-        "movie_id": "m_f15c5558aaf2",
-        "movie_title": "窗外有藍天 4K全新修復"
-      },
       {
         "movie_id": "m_bc91c6a325a7",
         "movie_title": "被消失的家園"
@@ -59,6 +39,10 @@
       {
         "movie_id": "m_9c4e4418b80d",
         "movie_title": "比爾艾文斯三重奏變"
+      },
+      {
+        "movie_id": "m_f15c5558aaf2",
+        "movie_title": "窗外有藍天 4K全新修復"
       },
       {
         "movie_id": "m_20ebbc7765cc",
