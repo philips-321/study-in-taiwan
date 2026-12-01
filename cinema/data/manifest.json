@@ -1,6 +1,6 @@
 {
   "version": 8,
-  "generated_at": "2026-11-30T00:24:28.224Z",
+  "generated_at": "2026-12-01T08:35:29.094Z",
   "timezone": "Asia/Taipei",
   "model": "normalized movie catalog plus per-date/per-city screening references; collectors keep source rows in memory and date chunks are the only persisted showtime records",
   "showtimes_index": {
@@ -53,43 +53,30 @@
       }
     },
     "2026-11-30": {
-      "total": 1462,
+      "total": 10,
       "cities": {
-        "chiayi-city": 59,
-        "hsinchu-city": 6,
-        "hualien": 50,
-        "kaohsiung": 224,
-        "keelung": 45,
-        "miaoli": 5,
-        "new-taipei": 291,
-        "pingtung": 38,
-        "taichung": 246,
-        "tainan": 33,
-        "taipei": 359,
-        "taitung": 38,
-        "taoyuan": 51,
-        "yunlin": 17
+        "taipei": 10
       }
     },
     "2026-12-01": {
-      "total": 1361,
+      "total": 1317,
       "cities": {
         "chiayi-city": 59,
         "hualien": 45,
-        "kaohsiung": 227,
+        "kaohsiung": 225,
         "keelung": 45,
         "new-taipei": 263,
         "pingtung": 38,
         "taichung": 239,
         "tainan": 19,
-        "taipei": 325,
+        "taipei": 283,
         "taitung": 38,
         "taoyuan": 46,
         "yunlin": 17
       }
     },
     "2026-12-02": {
-      "total": 1287,
+      "total": 1388,
       "cities": {
         "chiayi-city": 57,
         "hualien": 44,
@@ -99,50 +86,53 @@
         "pingtung": 38,
         "taichung": 239,
         "tainan": 18,
-        "taipei": 253,
+        "taipei": 354,
         "taitung": 38,
         "taoyuan": 46,
         "yunlin": 17
       }
     },
     "2026-12-03": {
-      "total": 1352,
+      "total": 1375,
       "cities": {
         "chiayi-city": 59,
         "hualien": 45,
-        "kaohsiung": 226,
+        "kaohsiung": 229,
         "keelung": 45,
         "new-taipei": 264,
         "pingtung": 38,
         "taichung": 239,
         "tainan": 19,
-        "taipei": 316,
+        "taipei": 336,
         "taitung": 38,
         "taoyuan": 46,
         "yunlin": 17
       }
     },
     "2026-12-04": {
-      "total": 79,
+      "total": 22,
       "cities": {
         "kaohsiung": 15,
-        "taipei": 27,
-        "taoyuan": 37
+        "taipei": 7
       }
     },
     "2026-12-05": {
-      "total": 20,
+      "total": 26,
       "cities": {
         "kaohsiung": 19,
-        "taipei": 1
+        "new-taipei": 1,
+        "taichung": 1,
+        "taipei": 5
       }
     },
     "2026-12-06": {
-      "total": 22,
+      "total": 26,
       "cities": {
         "changhua": 1,
+        "chiayi-city": 1,
         "kaohsiung": 20,
-        "taipei": 1
+        "new-taipei": 1,
+        "taipei": 3
       }
     },
     "2026-12-08": {
@@ -153,9 +143,10 @@
       }
     },
     "2026-12-09": {
-      "total": 16,
+      "total": 17,
       "cities": {
-        "kaohsiung": 16
+        "kaohsiung": 16,
+        "taipei": 1
       }
     },
     "2026-12-10": {
@@ -239,7 +230,7 @@
       }
     },
     "2026-12-18": {
-      "total": 334,
+      "total": 335,
       "cities": {
         "chiayi-city": 11,
         "hsinchu-city": 3,
@@ -250,25 +241,25 @@
         "new-taipei": 74,
         "taichung": 48,
         "tainan": 25,
-        "taipei": 74,
+        "taipei": 75,
         "taitung": 3,
         "taoyuan": 11,
         "yunlin": 1
       }
     },
     "2026-12-19": {
-      "total": 327,
+      "total": 330,
       "cities": {
         "chiayi-city": 10,
         "hsinchu-city": 3,
         "hualien": 9,
-        "kaohsiung": 62,
+        "kaohsiung": 63,
         "keelung": 5,
         "miaoli": 8,
         "new-taipei": 70,
         "taichung": 43,
         "tainan": 24,
-        "taipei": 78,
+        "taipei": 80,
         "taitung": 3,
         "taoyuan": 11,
         "yunlin": 1
@@ -624,20 +615,20 @@
     }
   },
   "coverage": {
-    "showtime_rows": 8615,
-    "explicit_subtitle_rows": 160,
-    "international_title_rows": 7660,
-    "poster_rows": 8500,
-    "genre_rows": 7493,
-    "rating_rows": 5352,
+    "showtime_rows": 7201,
+    "explicit_subtitle_rows": 135,
+    "international_title_rows": 6287,
+    "poster_rows": 7078,
+    "genre_rows": 6148,
+    "rating_rows": 3974,
     "unique_title_pairs": {
-      "title_pairs": 147,
-      "with_international_title": 98,
-      "with_poster": 123,
+      "title_pairs": 150,
+      "with_international_title": 101,
+      "with_poster": 124,
       "distinct_posters": 105,
-      "with_genres": 69,
-      "distinct_genre_codes": 19,
-      "with_known_age_rating": 86
+      "with_genres": 70,
+      "distinct_genre_codes": 18,
+      "with_known_age_rating": 88
     }
   },
   "movie_catalog": "movies/index.json; movie title, poster, genres, rating, and runtime are stored once and referenced by movie_id",
@@ -663,72 +654,72 @@
     "showtimes": {
       "moc-culture-movie-api": {
         "ok": true,
-        "showtimes": 773,
+        "showtimes": 771,
         "health": "healthy",
         "circuit_state": "closed",
         "failure_count": 0,
-        "fresh_showtimes": 773,
+        "fresh_showtimes": 771,
         "fallback_showtimes": 0,
         "fallback": null,
-        "last_success_at": "2026-11-30T00:25:22.123Z",
+        "last_success_at": "2026-12-01T08:36:07.040Z",
         "last_failure_at": "2026-10-24T18:59:27.328Z",
         "next_probe_at": null
       },
       "miramar-official-api": {
         "ok": true,
-        "showtimes": 385,
+        "showtimes": 307,
         "health": "healthy",
         "circuit_state": "closed",
         "failure_count": 0,
-        "fresh_showtimes": 385,
+        "fresh_showtimes": 307,
         "fallback_showtimes": 0,
         "fallback": null,
-        "last_success_at": "2026-11-30T00:25:22.123Z",
+        "last_success_at": "2026-12-01T08:36:07.040Z",
         "last_failure_at": null,
         "next_probe_at": null
       },
       "ambassador-official-site": {
         "ok": true,
-        "showtimes": 1790,
+        "showtimes": 1382,
         "health": "healthy",
         "circuit_state": "closed",
         "failure_count": 0,
-        "fresh_showtimes": 1790,
+        "fresh_showtimes": 1382,
         "fallback_showtimes": 0,
         "fallback": null,
-        "last_success_at": "2026-11-30T00:25:22.123Z",
+        "last_success_at": "2026-12-01T08:36:07.040Z",
         "last_failure_at": null,
         "next_probe_at": null
       },
       "showtimes-official-api": {
         "ok": true,
-        "showtimes": 4208,
+        "showtimes": 3347,
         "skipped": true,
         "disabled": false,
         "role": "Cloudflare Browser Run official bootstrap; direct API fallback only when remote browser is unavailable",
         "browser_fallback": "showtimes-official-cloudflare-bootstrap",
-        "browser_fallback_showtimes": 4208,
+        "browser_fallback_showtimes": 3347,
         "health": "healthy",
         "circuit_state": "closed",
         "failure_count": 0,
-        "fresh_showtimes": 4208,
+        "fresh_showtimes": 3347,
         "fallback_showtimes": 0,
         "fallback": null,
-        "last_success_at": "2026-11-30T00:25:22.123Z",
+        "last_success_at": "2026-12-01T08:36:07.040Z",
         "last_failure_at": "2026-11-18T01:00:31.999Z",
         "next_probe_at": null
       },
       "showtimes-official-cloudflare-bootstrap": {
         "ok": true,
-        "showtimes": 4208,
+        "showtimes": 3347,
         "role": "official ShowTimes bootstrap fetched inside Cloudflare Browser Run",
         "health": "healthy",
         "circuit_state": "closed",
         "failure_count": 0,
-        "fresh_showtimes": 4208,
+        "fresh_showtimes": 3347,
         "fallback_showtimes": 0,
         "fallback": null,
-        "last_success_at": "2026-11-30T00:25:22.123Z",
+        "last_success_at": "2026-12-01T08:36:07.040Z",
         "last_failure_at": "2026-11-18T01:00:31.999Z",
         "next_probe_at": null
       },
@@ -741,7 +732,7 @@
         "fresh_showtimes": 96,
         "fallback_showtimes": 0,
         "fallback": null,
-        "last_success_at": "2026-11-30T00:25:22.123Z",
+        "last_success_at": "2026-12-01T08:36:07.040Z",
         "last_failure_at": null,
         "next_probe_at": null
       },
@@ -752,14 +743,14 @@
         "disabled": true,
         "role": "direct HTTP fetch disabled; use Playwright against official schedule page",
         "browser_fallback": "eslite-official-browser",
-        "browser_fallback_showtimes": 64,
+        "browser_fallback_showtimes": 39,
         "health": "healthy",
         "circuit_state": "closed",
         "failure_count": 0,
         "fresh_showtimes": 0,
         "fallback_showtimes": 0,
         "fallback": null,
-        "last_success_at": "2026-11-30T00:25:22.123Z",
+        "last_success_at": "2026-12-01T08:36:07.040Z",
         "last_failure_at": "2026-11-01T17:42:55.318Z",
         "next_probe_at": null
       },
@@ -775,7 +766,7 @@
         "fresh_showtimes": 0,
         "fallback_showtimes": 0,
         "fallback": null,
-        "last_success_at": "2026-11-30T00:25:22.123Z",
+        "last_success_at": "2026-12-01T08:36:07.040Z",
         "last_failure_at": null,
         "next_probe_at": null
       },
@@ -790,7 +781,7 @@
         "fresh_showtimes": 0,
         "fallback_showtimes": 0,
         "fallback": null,
-        "last_success_at": "2026-11-30T00:25:22.123Z",
+        "last_success_at": "2026-12-01T08:36:07.040Z",
         "last_failure_at": "2026-11-01T22:52:01.331Z",
         "next_probe_at": null
       },
@@ -805,35 +796,35 @@
         "fresh_showtimes": 0,
         "fallback_showtimes": 0,
         "fallback": null,
-        "last_success_at": "2026-11-30T00:25:22.123Z",
+        "last_success_at": "2026-12-01T08:36:07.040Z",
         "last_failure_at": "2026-11-11T13:29:51.719Z",
         "next_probe_at": null
       },
       "eslite-official-browser": {
         "ok": true,
-        "showtimes": 64,
+        "showtimes": 39,
         "acquisition_method": "first-party-eslite-browser",
         "pages_requested": 1,
         "health": "healthy",
         "circuit_state": "closed",
         "failure_count": 0,
-        "fresh_showtimes": 64,
+        "fresh_showtimes": 39,
         "fallback_showtimes": 0,
         "fallback": null,
-        "last_success_at": "2026-11-30T00:25:22.123Z",
+        "last_success_at": "2026-12-01T08:36:07.040Z",
         "last_failure_at": "2026-11-18T01:00:31.999Z",
         "next_probe_at": null
       },
       "vieshow-official-browser": {
         "ok": true,
-        "showtimes": 1532,
+        "showtimes": 1414,
         "manual_snapshot": true,
         "role": "manual browser snapshot; refresh from official branch pages, not GitHub Actions",
         "health": "healthy",
         "circuit_state": "closed",
         "failure_count": 0,
         "fresh_showtimes": 0,
-        "fallback_showtimes": 1532,
+        "fallback_showtimes": 1414,
         "fallback": "manual-browser-snapshot",
         "last_success_at": "2026-10-27T02:19:11.397Z",
         "last_failure_at": null,
@@ -844,7 +835,7 @@
       "source": "ShowTimes official bootstrap program records",
       "retrieved_at": "2026-11-11T13:50:00.000Z",
       "programs": 84,
-      "cross_source_exact_title_enriched_rows": 1687
+      "cross_source_exact_title_enriched_rows": 1295
     }
   },
   "cities": {
@@ -852,31 +843,31 @@
       "cinemas": 30,
       "active_cinemas": 7,
       "unknown_cinemas": 23,
-      "showtimes": 1937
+      "showtimes": 1657
     },
     "new-taipei": {
       "cinemas": 13,
       "active_cinemas": 5,
       "unknown_cinemas": 8,
-      "showtimes": 1591
+      "showtimes": 1302
     },
     "keelung": {
       "cinemas": 1,
       "active_cinemas": 1,
       "unknown_cinemas": 0,
-      "showtimes": 217
+      "showtimes": 172
     },
     "taoyuan": {
       "cinemas": 9,
       "active_cinemas": 1,
       "unknown_cinemas": 8,
-      "showtimes": 299
+      "showtimes": 211
     },
     "hsinchu-city": {
       "cinemas": 2,
       "active_cinemas": 0,
       "unknown_cinemas": 2,
-      "showtimes": 29
+      "showtimes": 23
     },
     "hsinchu-county": {
       "cinemas": 1,
@@ -888,13 +879,13 @@
       "cinemas": 1,
       "active_cinemas": 0,
       "unknown_cinemas": 1,
-      "showtimes": 60
+      "showtimes": 55
     },
     "taichung": {
       "cinemas": 13,
       "active_cinemas": 3,
       "unknown_cinemas": 10,
-      "showtimes": 1304
+      "showtimes": 1059
     },
     "changhua": {
       "cinemas": 1,
@@ -912,13 +903,13 @@
       "cinemas": 2,
       "active_cinemas": 1,
       "unknown_cinemas": 1,
-      "showtimes": 76
+      "showtimes": 59
     },
     "chiayi-city": {
       "cinemas": 3,
       "active_cinemas": 1,
       "unknown_cinemas": 2,
-      "showtimes": 312
+      "showtimes": 254
     },
     "chiayi-county": {
       "cinemas": 0,
@@ -930,19 +921,19 @@
       "cinemas": 9,
       "active_cinemas": 1,
       "unknown_cinemas": 8,
-      "showtimes": 261
+      "showtimes": 228
     },
     "kaohsiung": {
       "cinemas": 10,
       "active_cinemas": 4,
       "unknown_cinemas": 6,
-      "showtimes": 1945
+      "showtimes": 1723
     },
     "pingtung": {
       "cinemas": 2,
       "active_cinemas": 1,
       "unknown_cinemas": 1,
-      "showtimes": 152
+      "showtimes": 114
     },
     "yilan": {
       "cinemas": 2,
@@ -954,13 +945,13 @@
       "cinemas": 2,
       "active_cinemas": 1,
       "unknown_cinemas": 1,
-      "showtimes": 254
+      "showtimes": 204
     },
     "taitung": {
       "cinemas": 1,
       "active_cinemas": 1,
       "unknown_cinemas": 0,
-      "showtimes": 176
+      "showtimes": 138
     },
     "penghu": {
       "cinemas": 1,
@@ -995,6 +986,6 @@
   },
   "refresh_policy": {
     "cadence": "at most once per Taiwan calendar day",
-    "last_completed_taiwan_date": "2026-11-30"
+    "last_completed_taiwan_date": "2026-12-01"
   }
 }

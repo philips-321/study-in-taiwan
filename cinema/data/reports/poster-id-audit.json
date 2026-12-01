@@ -1,49 +1,37 @@
 {
   "schema": "cinema-poster-id-audit",
-  "generated_at": "2026-11-30T00:25:30.497Z",
+  "generated_at": "2026-12-01T08:36:17.633Z",
   "public_window": {
-    "as_of": "2026-11-30",
-    "end_date": "2026-12-30",
-    "rows": 7039,
-    "expected_rows": 7039
+    "as_of": "2026-12-01",
+    "end_date": "2026-12-31",
+    "rows": 5767,
+    "expected_rows": 5767
   },
   "ids": {
-    "active_movies": 171,
+    "active_movies": 179,
     "missing_movie_references": [],
     "missing_movie_reference_samples_capped_at": 200,
     "unknown_non_moc_cinema_references": [],
     "unknown_cinema_samples_capped_at": 200
   },
   "posters": {
-    "active_movies": 171,
-    "available": 143,
-    "missing": 28,
+    "active_movies": 179,
+    "available": 150,
+    "missing": 29,
     "canonical_registry": {
-      "unique_active_films": 143,
-      "poster_yes": 111,
-      "poster_no": 32,
+      "unique_active_films": 149,
+      "poster_yes": 115,
+      "poster_no": 34,
       "fetch_states": {
-        "ambiguous": 5,
-        "cooldown": 3,
-        "found_manual": 51,
-        "found_official": 14,
+        "ambiguous": 6,
+        "cooldown": 4,
+        "found_manual": 49,
+        "found_official": 18,
         "not_found": 24,
-        "reused": 46
+        "reused": 48
       }
     },
     "missing_movies": [
-      {
-        "movie_id": "m_bc91c6a325a7",
-        "movie_title": "被消失的家園"
-      },
-      {
-        "movie_id": "m_9c4e4418b80d",
-        "movie_title": "比爾艾文斯三重奏變"
-      },
-      {
-        "movie_id": "m_f15c5558aaf2",
-        "movie_title": "窗外有藍天 4K全新修復"
-      },
       {
         "movie_id": "m_20ebbc7765cc",
         "movie_title": "12月高雄市電影館｜比爾艾文斯三重奏變"
@@ -57,8 +45,24 @@
         "movie_title": "就是柳柳的他(搶先場)"
       },
       {
+        "movie_id": "m_f15c5558aaf2",
+        "movie_title": "窗外有藍天 4K全新修復"
+      },
+      {
+        "movie_id": "m_bc91c6a325a7",
+        "movie_title": "被消失的家園"
+      },
+      {
+        "movie_id": "m_9c4e4418b80d",
+        "movie_title": "比爾艾文斯三重奏變"
+      },
+      {
         "movie_id": "m_b2fa5778d248",
         "movie_title": "12月高雄市電影館｜日光"
+      },
+      {
+        "movie_id": "m_44a962350b09",
+        "movie_title": "哥吉拉-0.0_王者基多拉特別場"
       },
       {
         "movie_id": "m_13f28d4073e7",
@@ -69,12 +73,12 @@
         "movie_title": "海浦春潮"
       },
       {
-        "movie_id": "m_57990b5e8193",
-        "movie_title": "2026年12月【和美鎮立圖書館-電影欣賞】"
+        "movie_id": "m_bfd762ed26fc",
+        "movie_title": "戴帽子的貓_人偶特別場"
       },
       {
-        "movie_id": "m_84e285c3af87",
-        "movie_title": "12月高雄市電影館｜燕尾蝶 4K全新修復版"
+        "movie_id": "m_57990b5e8193",
+        "movie_title": "2026年12月【和美鎮立圖書館-電影欣賞】"
       },
       {
         "movie_id": "m_9f7d43fb622f",
@@ -91,10 +95,6 @@
       {
         "movie_id": "m_bbcf34274da5",
         "movie_title": "女與男"
-      },
-      {
-        "movie_id": "m_4c0457c4e6e7",
-        "movie_title": "12月高雄市電影館｜無處安放我的雙眼"
       },
       {
         "movie_id": "m_252b084fca1e",
@@ -141,8 +141,12 @@
         "movie_title": "12月高雄市電影館｜鼠門秀"
       },
       {
-        "movie_id": "m_021b69c7d03b",
-        "movie_title": "12月高雄市電影館｜見晴世代"
+        "movie_id": "m_5b3ec5c8d88c",
+        "movie_title": "12月高雄市電影館｜年輕歲月"
+      },
+      {
+        "movie_id": "m_02469adb9661",
+        "movie_title": "12月高雄市電影館｜辣妹過招"
       }
     ],
     "missing_samples_capped_at": 200,
@@ -191,6 +195,17 @@
         "movie_ids": [
           "m_25cc80ed5dbf",
           "m_df0000c0bac2"
+        ],
+        "poster_count": 2
+      },
+      {
+        "titles": [
+          "DISNEY'S HEXED"
+        ],
+        "movie_ids": [
+          "m_2909b1629505",
+          "m_3da74a9919e8",
+          "m_9626fa7f2957"
         ],
         "poster_count": 2
       },

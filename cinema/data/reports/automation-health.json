@@ -1,9 +1,9 @@
 {
   "schema": "cinema-automation-health",
-  "generated_at": "2026-11-30T00:25:30.497Z",
+  "generated_at": "2026-12-01T08:36:17.633Z",
   "browser_source_registry": {
-    "checked_at": "2026-11-30T00:25:22.062Z",
-    "run_id": "46328662759",
+    "checked_at": "2026-12-01T08:36:06.984Z",
+    "run_id": "46608240697",
     "registry_cinemas": 107,
     "registry_bindings": 107,
     "official_urls": 49,
@@ -24,23 +24,23 @@
     }
   },
   "public_window": {
-    "as_of": "2026-11-30",
-    "end_date": "2026-12-30",
-    "rows": 7039,
-    "expected_rows": 7039
+    "as_of": "2026-12-01",
+    "end_date": "2026-12-31",
+    "rows": 5767,
+    "expected_rows": 5767
   },
   "schedule_freshness": {
-    "checked_at": "2026-11-30T00:25:24.704Z",
-    "as_of": "2026-11-30",
-    "stale_screenings_in_window": 112,
-    "stale_marked_this_run": 38,
-    "pending_candidates": 143,
-    "fresh_snapshot_rows": 7083,
-    "last_known_good_rows": 1532,
-    "public_excluded_stale_status_rows": 112,
-    "public_excluded_stale_fallback_rows": 1559,
+    "checked_at": "2026-12-01T08:36:09.040Z",
+    "as_of": "2026-12-01",
+    "stale_screenings_in_window": 71,
+    "stale_marked_this_run": 6,
+    "pending_candidates": 101,
+    "fresh_snapshot_rows": 5787,
+    "last_known_good_rows": 1414,
+    "public_excluded_stale_status_rows": 71,
+    "public_excluded_stale_fallback_rows": 1449,
     "public_excluded_stale_fallback_by_source": {
-      "vieshow-official-browser": 1524,
+      "vieshow-official-browser": 1414,
       "showtimes-official-api": 35
     },
     "fallback_max_age_hours": 168,
@@ -52,12 +52,12 @@
       "moc-culture-movie-api": {
         "health": "healthy",
         "ok": true,
-        "showtimes": 773,
-        "fresh_showtimes": 773,
+        "showtimes": 771,
+        "fresh_showtimes": 771,
         "fallback_showtimes": 0,
         "error": null,
         "retrieved_at": null,
-        "last_success_at": "2026-11-30T00:25:22.123Z",
+        "last_success_at": "2026-12-01T08:36:07.040Z",
         "next_probe_at": null,
         "retry_suppressed": false,
         "retry_after": null,
@@ -78,12 +78,12 @@
       "miramar-official-api": {
         "health": "healthy",
         "ok": true,
-        "showtimes": 385,
-        "fresh_showtimes": 385,
+        "showtimes": 307,
+        "fresh_showtimes": 307,
         "fallback_showtimes": 0,
         "error": null,
         "retrieved_at": null,
-        "last_success_at": "2026-11-30T00:25:22.123Z",
+        "last_success_at": "2026-12-01T08:36:07.040Z",
         "next_probe_at": null,
         "retry_suppressed": false,
         "retry_after": null,
@@ -104,12 +104,12 @@
       "ambassador-official-site": {
         "health": "healthy",
         "ok": true,
-        "showtimes": 1790,
-        "fresh_showtimes": 1790,
+        "showtimes": 1382,
+        "fresh_showtimes": 1382,
         "fallback_showtimes": 0,
         "error": null,
         "retrieved_at": null,
-        "last_success_at": "2026-11-30T00:25:22.123Z",
+        "last_success_at": "2026-12-01T08:36:07.040Z",
         "next_probe_at": null,
         "retry_suppressed": false,
         "retry_after": null,
@@ -130,12 +130,12 @@
       "showtimes-official-api": {
         "health": "healthy",
         "ok": true,
-        "showtimes": 4208,
-        "fresh_showtimes": 4208,
+        "showtimes": 3347,
+        "fresh_showtimes": 3347,
         "fallback_showtimes": 0,
         "error": null,
         "retrieved_at": null,
-        "last_success_at": "2026-11-30T00:25:22.123Z",
+        "last_success_at": "2026-12-01T08:36:07.040Z",
         "next_probe_at": null,
         "retry_suppressed": false,
         "retry_after": null,
@@ -156,12 +156,12 @@
       "showtimes-official-cloudflare-bootstrap": {
         "health": "healthy",
         "ok": true,
-        "showtimes": 4208,
-        "fresh_showtimes": 4208,
+        "showtimes": 3347,
+        "fresh_showtimes": 3347,
         "fallback_showtimes": 0,
         "error": null,
         "retrieved_at": null,
-        "last_success_at": "2026-11-30T00:25:22.123Z",
+        "last_success_at": "2026-12-01T08:36:07.040Z",
         "next_probe_at": null,
         "retry_suppressed": false,
         "retry_after": null,
@@ -187,7 +187,7 @@
         "fallback_showtimes": 0,
         "error": null,
         "retrieved_at": null,
-        "last_success_at": "2026-11-30T00:25:22.123Z",
+        "last_success_at": "2026-12-01T08:36:07.040Z",
         "next_probe_at": null,
         "retry_suppressed": false,
         "retry_after": null,
@@ -213,7 +213,7 @@
         "fallback_showtimes": 0,
         "error": null,
         "retrieved_at": null,
-        "last_success_at": "2026-11-30T00:25:22.123Z",
+        "last_success_at": "2026-12-01T08:36:07.040Z",
         "next_probe_at": null,
         "retry_suppressed": false,
         "retry_after": null,
@@ -239,7 +239,7 @@
         "fallback_showtimes": 0,
         "error": null,
         "retrieved_at": null,
-        "last_success_at": "2026-11-30T00:25:22.123Z",
+        "last_success_at": "2026-12-01T08:36:07.040Z",
         "next_probe_at": null,
         "retry_suppressed": false,
         "retry_after": null,
@@ -265,7 +265,7 @@
         "fallback_showtimes": 0,
         "error": null,
         "retrieved_at": null,
-        "last_success_at": "2026-11-30T00:25:22.123Z",
+        "last_success_at": "2026-12-01T08:36:07.040Z",
         "next_probe_at": null,
         "retry_suppressed": false,
         "retry_after": null,
@@ -291,7 +291,7 @@
         "fallback_showtimes": 0,
         "error": null,
         "retrieved_at": null,
-        "last_success_at": "2026-11-30T00:25:22.123Z",
+        "last_success_at": "2026-12-01T08:36:07.040Z",
         "next_probe_at": null,
         "retry_suppressed": false,
         "retry_after": null,
@@ -312,12 +312,12 @@
       "eslite-official-browser": {
         "health": "healthy",
         "ok": true,
-        "showtimes": 64,
-        "fresh_showtimes": 64,
+        "showtimes": 39,
+        "fresh_showtimes": 39,
         "fallback_showtimes": 0,
         "error": null,
         "retrieved_at": null,
-        "last_success_at": "2026-11-30T00:25:22.123Z",
+        "last_success_at": "2026-12-01T08:36:07.040Z",
         "next_probe_at": null,
         "retry_suppressed": false,
         "retry_after": null,
@@ -338,9 +338,9 @@
       "vieshow-official-browser": {
         "health": "healthy",
         "ok": true,
-        "showtimes": 1532,
+        "showtimes": 1414,
         "fresh_showtimes": 0,
-        "fallback_showtimes": 1532,
+        "fallback_showtimes": 1414,
         "error": null,
         "retrieved_at": null,
         "last_success_at": "2026-10-27T02:19:11.397Z",
@@ -521,42 +521,30 @@
     }
   },
   "ids": {
-    "active_movies": 171,
+    "active_movies": 179,
     "missing_movie_references": [],
     "missing_movie_reference_samples_capped_at": 200,
     "unknown_non_moc_cinema_references": [],
     "unknown_cinema_samples_capped_at": 200
   },
   "posters": {
-    "active_movies": 171,
-    "available": 143,
-    "missing": 28,
+    "active_movies": 179,
+    "available": 150,
+    "missing": 29,
     "canonical_registry": {
-      "unique_active_films": 143,
-      "poster_yes": 111,
-      "poster_no": 32,
+      "unique_active_films": 149,
+      "poster_yes": 115,
+      "poster_no": 34,
       "fetch_states": {
-        "ambiguous": 5,
-        "cooldown": 3,
-        "found_manual": 51,
-        "found_official": 14,
+        "ambiguous": 6,
+        "cooldown": 4,
+        "found_manual": 49,
+        "found_official": 18,
         "not_found": 24,
-        "reused": 46
+        "reused": 48
       }
     },
     "missing_movies": [
-      {
-        "movie_id": "m_bc91c6a325a7",
-        "movie_title": "被消失的家園"
-      },
-      {
-        "movie_id": "m_9c4e4418b80d",
-        "movie_title": "比爾艾文斯三重奏變"
-      },
-      {
-        "movie_id": "m_f15c5558aaf2",
-        "movie_title": "窗外有藍天 4K全新修復"
-      },
       {
         "movie_id": "m_20ebbc7765cc",
         "movie_title": "12月高雄市電影館｜比爾艾文斯三重奏變"
@@ -570,8 +558,24 @@
         "movie_title": "就是柳柳的他(搶先場)"
       },
       {
+        "movie_id": "m_f15c5558aaf2",
+        "movie_title": "窗外有藍天 4K全新修復"
+      },
+      {
+        "movie_id": "m_bc91c6a325a7",
+        "movie_title": "被消失的家園"
+      },
+      {
+        "movie_id": "m_9c4e4418b80d",
+        "movie_title": "比爾艾文斯三重奏變"
+      },
+      {
         "movie_id": "m_b2fa5778d248",
         "movie_title": "12月高雄市電影館｜日光"
+      },
+      {
+        "movie_id": "m_44a962350b09",
+        "movie_title": "哥吉拉-0.0_王者基多拉特別場"
       },
       {
         "movie_id": "m_13f28d4073e7",
@@ -582,12 +586,12 @@
         "movie_title": "海浦春潮"
       },
       {
-        "movie_id": "m_57990b5e8193",
-        "movie_title": "2026年12月【和美鎮立圖書館-電影欣賞】"
+        "movie_id": "m_bfd762ed26fc",
+        "movie_title": "戴帽子的貓_人偶特別場"
       },
       {
-        "movie_id": "m_84e285c3af87",
-        "movie_title": "12月高雄市電影館｜燕尾蝶 4K全新修復版"
+        "movie_id": "m_57990b5e8193",
+        "movie_title": "2026年12月【和美鎮立圖書館-電影欣賞】"
       },
       {
         "movie_id": "m_9f7d43fb622f",
@@ -604,10 +608,6 @@
       {
         "movie_id": "m_bbcf34274da5",
         "movie_title": "女與男"
-      },
-      {
-        "movie_id": "m_4c0457c4e6e7",
-        "movie_title": "12月高雄市電影館｜無處安放我的雙眼"
       },
       {
         "movie_id": "m_252b084fca1e",
@@ -654,8 +654,12 @@
         "movie_title": "12月高雄市電影館｜鼠門秀"
       },
       {
-        "movie_id": "m_021b69c7d03b",
-        "movie_title": "12月高雄市電影館｜見晴世代"
+        "movie_id": "m_5b3ec5c8d88c",
+        "movie_title": "12月高雄市電影館｜年輕歲月"
+      },
+      {
+        "movie_id": "m_02469adb9661",
+        "movie_title": "12月高雄市電影館｜辣妹過招"
       }
     ],
     "missing_samples_capped_at": 200,
@@ -704,6 +708,17 @@
         "movie_ids": [
           "m_25cc80ed5dbf",
           "m_df0000c0bac2"
+        ],
+        "poster_count": 2
+      },
+      {
+        "titles": [
+          "DISNEY'S HEXED"
+        ],
+        "movie_ids": [
+          "m_2909b1629505",
+          "m_3da74a9919e8",
+          "m_9626fa7f2957"
         ],
         "poster_count": 2
       },
@@ -1161,24 +1176,6 @@
       {
         "source": "showtimes-official-cloudflare-bootstrap",
         "city": "yunlin",
-        "title": "劇場版 吉伊卡哇 人魚島的秘密",
-        "alternate_title": "CHIIKAWA THE MOVIE: THE SECRET OF THE MERMAID ISLAND",
-        "metadata_candidates": [
-          {
-            "title": "劇場版 吉伊卡哇 人魚島的秘密 聲援同樂場",
-            "title_en": "CHIIKAWA THE MOVIE: THE SECRET OF THE MERMAID ISLAND",
-            "poster_url": "https://assets.showtimes.com.tw/images/9946b573f805ec18382a748523a62534.jpg"
-          },
-          {
-            "title": "劇場版 吉伊卡哇 人魚島的秘密",
-            "title_en": "CHIIKAWA THE MOVIE: THE SECRET OF THE MERMAID ISLAND",
-            "poster_url": "https://assets.showtimes.com.tw/images/b34d2f5762a5a4c0c16fe9c6f0ce2794.jpg"
-          }
-        ]
-      },
-      {
-        "source": "showtimes-official-cloudflare-bootstrap",
-        "city": "yunlin",
         "title": "飢餓遊戲：黎明收割",
         "alternate_title": "THE HUNGER GAMES: SUNRISE ON THE REAPING",
         "metadata_candidates": [
@@ -1191,6 +1188,24 @@
             "title": "飢餓遊戲：黎明收割",
             "title_en": "THE HUNGER GAMES: SUNRISE ON THE REAPING",
             "poster_url": "https://assets.showtimes.com.tw/images/ef4cd8ae8f0e4028164ade5762df806f.jpg"
+          }
+        ]
+      },
+      {
+        "source": "showtimes-official-cloudflare-bootstrap",
+        "city": "yunlin",
+        "title": "劇場版 吉伊卡哇 人魚島的秘密",
+        "alternate_title": "CHIIKAWA THE MOVIE: THE SECRET OF THE MERMAID ISLAND",
+        "metadata_candidates": [
+          {
+            "title": "劇場版 吉伊卡哇 人魚島的秘密 聲援同樂場",
+            "title_en": "CHIIKAWA THE MOVIE: THE SECRET OF THE MERMAID ISLAND",
+            "poster_url": "https://assets.showtimes.com.tw/images/9946b573f805ec18382a748523a62534.jpg"
+          },
+          {
+            "title": "劇場版 吉伊卡哇 人魚島的秘密",
+            "title_en": "CHIIKAWA THE MOVIE: THE SECRET OF THE MERMAID ISLAND",
+            "poster_url": "https://assets.showtimes.com.tw/images/b34d2f5762a5a4c0c16fe9c6f0ce2794.jpg"
           }
         ]
       },
