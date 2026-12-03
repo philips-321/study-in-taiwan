@@ -11,8 +11,6 @@ on:
         options:
           - local
           - remote
-  schedule:
-    - cron: '17 18 * * *' # 02:17 Asia/Taipei; one complete refresh per day
 
 concurrency:
   group: update-cinema-data
