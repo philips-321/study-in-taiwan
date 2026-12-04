@@ -75,23 +75,31 @@
   setLanguage(ui[language] ? language : 'id');
 
   const canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  function mandarinText(element) {
+    const clone = element.cloneNode(true);
+    clone.querySelectorAll('.speak-button').forEach(button => button.remove());
+    const text = clone.textContent.trim();
+    const han = text.match(/[\u3400-\u9fff\u3000-\u303f]+/g);
+    return (han ? han.join('') : text.split(/[—–-]/)[0].trim()).trim();
+  }
   document.querySelectorAll('[lang="zh-Hant"]').forEach(element => {
     if (element.querySelector('.speak-button') || element.closest('.speak-button')) return;
+    const spokenText = mandarinText(element);
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'speak-button';
     button.textContent = '🔊';
     button.title = 'Dengarkan Mandarin';
-    button.setAttribute('aria-label', `Dengarkan ${element.textContent.trim()}`);
+    button.setAttribute('aria-label', `Dengarkan ${spokenText}`);
     button.disabled = !canSpeak;
     button.addEventListener('click', () => {
       if (!canSpeak) return;
       window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(element.textContent.trim());
+      const utterance = new SpeechSynthesisUtterance(spokenText);
       utterance.lang = 'zh-TW';
       utterance.rate = 0.82;
       window.speechSynthesis.speak(utterance);
     });
-    element.insertAdjacentElement('afterend', button);
+    element.append(button);
   });
 })();
