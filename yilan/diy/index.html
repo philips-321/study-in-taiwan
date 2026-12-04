@@ -8,21 +8,50 @@
   <link rel="canonical" href="https://study-in-taiwan.com/yilan/diy/">
   <link rel="icon" href="../../favicon.svg">
   <style>
-    :root{color-scheme:light;--ink:#183b2b;--muted:#607066;--cream:#fffaf0;--leaf:#26734a;--line:#d9e5d7;--shadow:0 18px 45px #183b2b14}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit}.wrap{max-width:1100px;margin:auto;padding:0 24px}.top{padding:20px 0;display:flex;justify-content:space-between;align-items:center;gap:18px}.back{font-weight:700;text-decoration:none}.langs{display:flex;gap:8px}.langs a,.langs span{padding:6px 10px;border:1px solid var(--line);border-radius:999px;font-size:.85rem;text-decoration:none}.langs span{background:var(--ink);color:white}.hero{padding:65px 0 48px;background:linear-gradient(135deg,#edf6e8,#fffaf0)}.eyebrow{color:var(--leaf);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem}.hero h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.03;margin:12px 0}.hero p{max-width:700px;color:var(--muted);font-size:1.12rem}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding:38px 0 70px}.card{background:white;border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:flex-start}.card h2{margin:0 0 8px;font-size:1.45rem}.card p{color:var(--muted);margin-top:0}.button{display:inline-block;margin-top:auto;border-radius:999px;background:var(--leaf);color:white;padding:10px 16px;text-decoration:none;font-weight:800}.note{background:#edf6e8;border-radius:18px;padding:16px;color:#2b553b}.foot{border-top:1px solid var(--line);padding:26px 0 42px;color:var(--muted);font-size:.92rem}@media(max-width:650px){.cards{grid-template-columns:1fr}.top{align-items:flex-start}.hero{padding-top:36px}}
+    :root{color-scheme:light;--ink:#183b2b;--muted:#607066;--cream:#fffaf0;--leaf:#26734a;--line:#d9e5d7;--shadow:0 18px 45px #183b2b14}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit}.wrap{max-width:1100px;margin:auto;padding:0 24px}.top{padding:20px 0;display:flex;justify-content:space-between;align-items:center;gap:18px}.back{font-weight:700;text-decoration:none}.langs{display:flex;gap:8px}.langs button{padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:.85rem;cursor:pointer}.langs button.active,.langs button:focus-visible{background:var(--ink);color:white}.hero{padding:65px 0 48px;background:linear-gradient(135deg,#edf6e8,#fffaf0)}.eyebrow{color:var(--leaf);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem}.hero h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.03;margin:12px 0}.hero p{max-width:700px;color:var(--muted);font-size:1.12rem}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding:38px 0 70px}.card{background:white;border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:flex-start}.card h2{margin:0 0 8px;font-size:1.45rem}.card p{color:var(--muted);margin-top:0}.button{display:inline-block;margin-top:auto;border-radius:999px;background:var(--leaf);color:white;padding:10px 16px;text-decoration:none;font-weight:800}.note{background:#edf6e8;border-radius:18px;padding:16px;color:#2b553b}.foot{border-top:1px solid var(--line);padding:26px 0 42px;color:var(--muted);font-size:.92rem}@media(max-width:650px){.cards{grid-template-columns:1fr}.top{align-items:flex-start}.hero{padding-top:36px}}
   </style>
 </head>
 <body>
   <header class="wrap top">
-    <a class="back" href="../../">← Study in Taiwan</a>
-    <nav class="langs" aria-label="Pilihan bahasa"><span aria-current="page">ID</span><a href="#" lang="zh-Hant">中文</a><a href="#" lang="en">EN</a></nav>
+    <a class="back" href="../../" data-i18n="back">← Study in Taiwan</a>
+    <nav class="langs" aria-label="Pilihan bahasa"><button type="button" data-language="id" class="active" aria-current="true">ID</button><button type="button" data-language="zh-Hant" aria-current="false">中文</button><button type="button" data-language="en" aria-current="false">EN</button></nav>
   </header>
   <main>
-    <section class="hero"><div class="wrap"><div class="eyebrow">Panduan pengalaman edukatif</div><h1>DIY di Yilan</h1><p>Ruang panduan untuk mengenal pangan, pertanian, dan bahasa Mandarin Taiwan melalui kegiatan membuat makanan. Mulai dari pengalaman daun bawang di Cong Bao Bao Farm; halaman DIY teh dapat ditambahkan sebagai pengalaman terpisah.</p></div></section>
-    <section class="wrap cards" aria-label="Pilihan kegiatan DIY">
-      <article class="card"><div class="eyebrow">Sanxing · Yilan</div><h2>Cong Bao Bao Farm — 蔥寶寶體驗農場</h2><p>Panduan lengkap membuat pancake daun bawang warna-warni, kosakata Mandarin–Indonesia, pengenalan ladang, serta catatan panen dan pencucian sebagai pengetahuan tambahan.</p><a class="button" href="congbaobao/">Buka panduan Cong Bao Bao →</a></article>
-      <article class="card"><div class="eyebrow">Dongshan · Yilan</div><h2>Shyang Yeu Organic Farm — 祥語有機農場</h2><p>Panduan pengalaman 手工炒茶: memetik daun teh, mengikuti proses pengolahan manual, belajar kosakata Mandarin, dan mencicipi teh.</p><a class="button" href="shyangyeu/">Buka panduan DIY teh →</a></article>
+    <section class="hero"><div class="wrap"><div class="eyebrow" data-i18n="eyebrow">Panduan pengalaman edukatif</div><h1 data-i18n="heading">DIY di Yilan</h1><p data-i18n="intro">Ruang panduan untuk mengenal pangan, pertanian, dan bahasa Mandarin Taiwan melalui kegiatan membuat makanan. Mulai dari pengalaman daun bawang di Cong Bao Bao Farm dan pengalaman mengolah teh di Dongshan.</p></div></section>
+    <section class="wrap cards" aria-label="Pilihan kegiatan DIY" data-i18n-attr="aria-label" data-i18n="activitiesLabel">
+      <article class="card"><div class="eyebrow" data-i18n="scallionEyebrow">Sanxing · Yilan</div><h2 data-i18n="scallionTitle">Cong Bao Bao Farm — 蔥寶寶體驗農場</h2><p data-i18n="scallionDescription">Panduan lengkap membuat pancake daun bawang warna-warni, kosakata Mandarin–Indonesia, pengenalan ladang, serta catatan panen dan pencucian sebagai pengetahuan tambahan.</p><a class="button" href="congbaobao/" data-i18n="scallionButton">Buka panduan Cong Bao Bao →</a></article>
+      <article class="card"><div class="eyebrow" data-i18n="teaEyebrow">Dongshan · Yilan</div><h2 data-i18n="teaTitle">Shyang Yeu Organic Farm — 祥語有機農場</h2><p data-i18n="teaDescription">Panduan pengalaman 手工炒茶: memetik daun teh, mengikuti proses pengolahan manual, belajar kosakata Mandarin, dan mencicipi teh.</p><a class="button" href="shyangyeu/" data-i18n="teaButton">Buka panduan DIY teh →</a></article>
     </section>
   </main>
-  <footer class="wrap foot">Materi disusun untuk pendampingan wisata edukatif dan latihan interpretasi Mandarin–Indonesia.</footer>
+  <footer class="wrap foot" data-i18n="footer">Materi disusun untuk pendampingan wisata edukatif dan latihan interpretasi Mandarin–Indonesia.</footer>
+  <script>
+    (() => {
+      const copy = {
+        id: { title: 'DIY di Yilan — Study in Taiwan', heading: 'DIY di Yilan', back: '← Study in Taiwan', eyebrow: 'Panduan pengalaman edukatif', intro: 'Ruang panduan untuk mengenal pangan, pertanian, dan bahasa Mandarin Taiwan melalui kegiatan membuat makanan. Mulai dari pengalaman daun bawang di Cong Bao Bao Farm dan pengalaman mengolah teh di Dongshan.', activitiesLabel: 'Pilihan kegiatan DIY', scallionEyebrow: 'Sanxing · Yilan', scallionTitle: 'Cong Bao Bao Farm — 蔥寶寶體驗農場', scallionDescription: 'Panduan lengkap membuat pancake daun bawang warna-warni, kosakata Mandarin–Indonesia, pengenalan ladang, serta catatan panen dan pencucian sebagai pengetahuan tambahan.', scallionButton: 'Buka panduan Cong Bao Bao →', teaEyebrow: 'Dongshan · Yilan', teaTitle: 'Shyang Yeu Organic Farm — 祥語有機農場', teaDescription: 'Panduan pengalaman 手工炒茶: memetik daun teh, mengikuti proses pengolahan manual, belajar kosakata Mandarin, dan mencicipi teh.', teaButton: 'Buka panduan DIY teh →', footer: 'Materi disusun untuk pendampingan wisata edukatif dan latihan interpretasi Mandarin–Indonesia.' },
+        'zh-Hant': { title: '宜蘭 DIY — Study in Taiwan', heading: '宜蘭 DIY', back: '← Study in Taiwan', eyebrow: '旅遊教育體驗指南', intro: '透過手作活動認識宜蘭的農業、食物與台灣華語，從三星蔥體驗與冬山茶園手工炒茶開始。', activitiesLabel: 'DIY 活動選擇', scallionEyebrow: '三星 · 宜蘭', scallionTitle: '蔥寶寶體驗農場', scallionDescription: '完整介紹彩色蔥油餅 DIY、田園認識、中文詞彙，以及採收與清洗等延伸知識。', scallionButton: '打開蔥寶寶 DIY 指南 →', teaEyebrow: '冬山 · 宜蘭', teaTitle: '祥語有機農場', teaDescription: '手工炒茶體驗指南：採茶、親手參與製茶過程、學習中文詞彙並品茗。', teaButton: '打開茶 DIY 指南 →', footer: '本頁提供教育旅行與華語—印尼語口譯準備素材。' },
+        en: { title: 'DIY in Yilan — Study in Taiwan', heading: 'DIY in Yilan', back: '← Study in Taiwan', eyebrow: 'Educational experiences', intro: 'Explore Yilan food, farming, and Taiwanese Mandarin through hands-on activities, from scallion pancakes in Sanxing to hand-roasted tea in Dongshan.', activitiesLabel: 'DIY activities', scallionEyebrow: 'Sanxing · Yilan', scallionTitle: 'Cong Bao Bao Farm — 蔥寶寶體驗農場', scallionDescription: 'A detailed guide to colorful scallion-pancake DIY, Mandarin–Indonesian vocabulary, the farm, and additional harvest and washing context.', scallionButton: 'Open the Cong Bao Bao guide →', teaEyebrow: 'Dongshan · Yilan', teaTitle: 'Shyang Yeu Organic Farm — 祥語有機農場', teaDescription: 'A hand-roasted tea guide: pick tea leaves, take part in manual processing, learn Mandarin vocabulary, and taste the tea.', teaButton: 'Open the tea DIY guide →', footer: 'Materials for educational travel and Mandarin–Indonesian interpretation practice.' }
+      };
+      function setLanguage(language) {
+        const selected = copy[language] || copy.id;
+        document.documentElement.lang = language;
+        document.title = selected.title;
+        document.querySelectorAll('[data-i18n]').forEach(node => {
+          const key = node.dataset.i18n;
+          if (node.dataset.i18nAttr) node.setAttribute(node.dataset.i18nAttr, selected[key]);
+          else node.textContent = selected[key];
+        });
+        document.querySelectorAll('[data-language]').forEach(button => {
+          const active = button.dataset.language === language;
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-current', active ? 'true' : 'false');
+        });
+        try { localStorage.setItem('diy-index-language', language); } catch (_) {}
+      }
+      document.querySelectorAll('[data-language]').forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.language)));
+      let language = 'id';
+      try { language = localStorage.getItem('diy-index-language') || 'id'; } catch (_) {}
+      setLanguage(copy[language] ? language : 'id');
+    })();
+  </script>
 </body>
 </html>
