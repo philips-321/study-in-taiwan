@@ -4,7 +4,7 @@
 
 Keep `/cinema` useful with an **inclusive rolling window from today through H+14**, calculated in `Asia/Taipei` at page load. The window advances automatically each day.
 
-This is a display horizon, not a deletion horizon. Data after 2026-12-07 may remain stored for later reconciliation and must not be deleted merely because it is outside the current guest-planning window.
+This is a display horizon, not a deletion horizon. All verified published schedules beyond the rolling window must remain stored for later reconciliation and must not be deleted merely because it is outside the current guest-planning window.
 
 ## Non-destructive policy
 
