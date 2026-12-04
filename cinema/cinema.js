@@ -112,9 +112,11 @@
     const values=Object.fromEntries(parts.map(p=>[p.type,p.value]));
     return `${values.year}-${values.month}-${values.day}`;
   }
-  // Hard public display horizon for this cinema release. Historical source data is retained.
+  // Inclusive rolling H+14 display window; never limits stored schedules.
   function rollingMaxDate() {
-    return '2026-12-07';
+    const date = new Date(`${todayTaiwan()}T00:00:00Z`);
+    date.setUTCDate(date.getUTCDate() + 14);
+    return date.toISOString().slice(0, 10);
   }
   function esc(value) {
     return String(value ?? '').replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
