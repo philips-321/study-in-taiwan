@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://study-in-taiwan.com/taichung/nightmarket/">
+<meta name="description" content="Peta dan perbandingan pasar malam Taichung dalam bahasa Indonesia. Temukan jajanan, jam buka, dan pilihan transportasi untuk rombongan.">
+<title>Pasar Malam Taichung · 臺中夜市</title>
+<link rel="icon" href="lantern.svg">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="lib/DMSans_700Bold.ttf" as="font" type="font/ttf" crossorigin>
+<script defer src="lib/leaflet.min.js"></script>
+<script defer src="lib/icons.js"></script>
+<script defer src="languages.js"></script>
+<script defer src="data.js"></script>
+<script defer src="logic.js"></script>
+<script defer src="lib/taichung-map.js"></script>
+<script defer src="map.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+<button class="brand" data-act="home" aria-label="Taichung, kembali ke semua pasar"><img src="lantern.svg" alt=""><span>Taichung</span><span lang="zh-Hant">夜市</span></button>
+<nav aria-label="Menu utama">
+<button data-nav="explore"><i data-icon="Map"></i>Jelajahi</button>
+<button data-nav="compare"><i data-icon="GitCompareArrows"></i>Bandingkan</button>
+<button data-nav="saved"><i data-icon="Bookmark"></i>Tersimpan<span id="badge" hidden></span></button>
+</nav>
+<div class="tools"><span id="date"></span><span class="clock"><i data-icon="Clock3"></i><time id="time"></time> Taiwan</span><button class="iconbtn" data-act="about" aria-label="Panduan dan sumber" title="Panduan dan sumber"><i data-icon="Info"></i></button>
+<div class="langs" role="group" aria-label="Pilihan bahasa"><button type="button" data-language="id" lang="id" aria-current="true">ID</button><button type="button" data-language="zh-Hant" lang="zh-Hant" aria-current="false">中文</button><button type="button" data-language="en" lang="en" aria-current="false">EN</button></div></div>
+</header>
+<main>
+<section id="sidebar" aria-label="Panduan pasar malam">
+<div id="top">
+<div class="title"><h1 id="headline">Pasar malam Taichung</h1><button id="mobileMap" data-act="toggleMap"><i data-icon="Map"></i>Peta</button></div>
+<div id="searchBar"><i data-icon="Search"></i><input id="search" aria-label="Cari pasar, wilayah, atau makanan" type="search" placeholder="Cari pasar, wilayah, atau makanan" autocomplete="off"><button id="clear" hidden data-act="clear" aria-label="Hapus pencarian"><i data-icon="X"></i></button></div>
+<div class="days" id="week" role="group" aria-label="Hari kunjungan"></div>
+</div>
+<div id="resultsHead">
+<strong aria-live="polite" id="count"></strong>
+<label class="sort"><i data-icon="ArrowUpDown"></i><span id="sortText">Rekomendasi</span><i data-icon="ChevronDown"></i><select id="sort" aria-label="Urutkan pasar"><option value="best">Rekomendasi</option><option value="distance">Terdekat</option><option value="early">Buka paling awal</option><option value="name">Nama A–Z</option></select></label>
+</div>
+<div id="results" class="scrollArea" aria-label="Daftar pasar"></div>
+<div id="compare" class="scrollArea" hidden></div>
+</section>
+<section id="mapSide" aria-label="Peta pasar malam Taichung">
+<div id="map" aria-label="Peta interaktif dengan penanda pasar"></div>
+<div id="originBar"><button class="originBtn" data-act="origin" title="Ubah lokasi awal rombongan"><span class="blue"></span><span id="originText">Stasiun Taichung</span><i data-icon="ChevronDown"></i></button></div>
+<button id="expand" data-act="expand" class="mapBtn" title="Perbesar peta" aria-label="Perbesar peta"><i data-icon="Maximize"></i></button>
+<div id="mapCtrl">
+<button class="mapBtn" data-act="fit" aria-label="Tampilkan semua hasil di peta" title="Tampilkan semua hasil"><i data-icon="Locate"></i></button>
+<div class="zoom"><button data-act="in" aria-label="Perbesar skala"><i data-icon="Plus"></i></button><button data-act="out" aria-label="Perkecil skala"><i data-icon="Minus"></i></button></div>
+</div>
+<div id="picking" hidden><b>Ketuk peta untuk memilih lokasi awal</b><button data-act="cancelPick">Batal</button></div>
+<div class="attr"><a target="_blank" rel="noopener" href="https://openfreemap.org/">OpenFreeMap</a> · <a target="_blank" rel="noopener" href="https://openmaptiles.org/">© OpenMapTiles</a> · <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></div>
+</section>
+<article id="detail" hidden class="scrollArea" aria-labelledby="detailTitle"></article>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<section id="reading" aria-label="Panduan lengkap">
+<a href="/taichung/">Taichung · 臺中</a>
+<p>Jadwal dalam waktu Taiwan (UTC+8). Jam lapak dapat berubah saat hujan atau libur. Informasi diperiksa 12 Desember 2026.</p>
+<noscript><p>Aktifkan JavaScript untuk peta interaktif, pilihan bahasa dan perbandingan.</p></noscript>
+<article>
+<h2>Fengjia <span lang="zh-Hant">逢甲夜市</span></h2>
+<p>Féngjiǎ Yèshì · <span lang="zh-Hant">臺中市西屯區文華路、福星路</span></p>
+<p><strong>Setiap hari · 13.00–01.00 (izin kota)</strong></p>
+<p>Di gang sekitar Universitas Feng Chia, kios jajanan kreatif berdampingan dengan toko pakaian. Cocok untuk tamu yang ingin makan sambil belanja.</p><p>Izin kota berlaku setiap hari pukul 13.00–01.00. Tiap toko menentukan jamnya sendiri. Untuk berburu jajanan malam, berangkatlah menjelang sore.</p>
+<h3>Jajanan khas</h3><ul><li>Sosis babi dalam ketan · <span lang="zh-Hant">大腸包小腸</span> · dàcháng bāo xiǎocháng</li><li>Roti isi mi goreng · <span lang="zh-Hant">炒麵麵包</span> · chǎomiàn miànbāo</li><li>Ayam goreng pipih · <span lang="zh-Hant">雞排</span> · jīpái</li></ul>
+<h3>Wisata sekitar</h3><ul><li>Taman Maple Garden · <span lang="zh-Hant">秋紅谷廣場</span> · Qiūhónggǔ Guǎngchǎng</li><li>Teater Nasional Taichung · <span lang="zh-Hant">臺中國家歌劇院</span> · Táizhōng Guójiā Gējùyuàn</li></ul>
+<h3>Transportasi dan tips rombongan</h3><p>Dari Stasiun Taichung, naik bus 35 di peron D ke 逢甲大學（逢甲路）. Dari MRT Wenxin Yinghua 文心櫻花, lanjut bus 34 atau 45 lalu berjalan kaki.</p><p>Sepakati satu pintu kampus sebagai titik kumpul dan kirim fotonya. Untuk menjelajah lebih lengkap, dinas pariwisata menyarankan 2,5–3 jam.</p>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=24.17786,120.64571">Buka Fengjia di Google Maps</a></p>
+<details><summary>Sumber</summary><ul><li><a href="https://www.economic.taichung.gov.tw/16103/16153/16313/16406/16409/40773/1008239">Izin dan jam resmi · Biro Ekonomi Taichung</a></li><li><a href="https://travel.taichung.gov.tw/zh-tw/Attractions/Intro/39/">Wisata Kota Taichung</a></li><li><a href="https://travel.taichung.gov.tw/file/1532/#page=27">Jajanan · Buku wisata kota 2026</a></li><li><a href="https://citybus-free.taichung.gov.tw/driving-map?goback=1&amp;route=35">Rute bus 35 · Kota Taichung</a></li><li><a href="https://travel.taichung.gov.tw/zh-tw/Multimedia/MrtMap">Akses MRT · Wisata Kota Taichung</a></li><li><a href="https://www.openstreetmap.org/way/450771065">Titik pasar · OpenStreetMap</a></li><li><a href="https://tonightmarkets.com/night-markets/fengjia-night-market">Jam dan akses · Tonight Markets</a></li></ul></details>
+</article>
+<article>
+<h2>Yizhong <span lang="zh-Hant">一中街夜市</span></h2>
+<p>Yīzhōng Jiē Yèshì · <span lang="zh-Hant">臺中市北區一中街、育才街</span></p>
+<p><strong>Setiap hari · Sen–Jum 11.00–22.00, Sab–Min 11.00–23.00 (perkiraan)</strong></p>
+<p>Kawasan belanja pelajar yang sudah ramai sejak siang. Mulai dari jajanan di Yucai Street, lalu lanjut ke gang toko pakaian di sekitar Yizhong Street.</p><p>Perkiraan pukul 11.00–22.00 dari Senin sampai Jumat dan hingga 23.00 pada akhir pekan. Banyak toko baru buka sekitar tengah hari. Gunakan pukul 22.00 sebagai batas aman untuk rencana rombongan.</p>
+<h3>Jajanan khas</h3><ul><li>Bola ubi · <span lang="zh-Hant">地瓜球</span> · dìguā qiú</li><li>Ayam goreng pipih · <span lang="zh-Hant">雞排</span> · jīpái</li><li>Aneka rebusan berbumbu · <span lang="zh-Hant">滷味</span> · lǔwèi</li></ul>
+<h3>Wisata sekitar</h3><ul><li>Taman Taichung · <span lang="zh-Hant">臺中公園</span> · Táizhōng Gōngyuán</li><li>Pusat perbelanjaan Chungyo · <span lang="zh-Hant">中友百貨</span> · Zhōngyǒu Bǎihuò</li></ul>
+<h3>Transportasi dan tips rombongan</h3><p>Dari Stasiun Taichung, naik bus 35 di peron D ke 國立臺中科技大學. Alternatifnya, jalan kaki sekitar 20 menit dari stasiun. Dari MRT Wenxin Chongde 文心崇德, lanjut bus 82.</p><p>Untuk rombongan dengan waktu terbatas, fokus di sekitar Yucai Street 育才街. Pisahkan waktu makan dan belanja agar peserta mudah berkumpul kembali.</p>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=24.14914,120.68502">Buka Yizhong di Google Maps</a></p>
+<details><summary>Sumber</summary><ul><li><a href="https://travel.taichung.gov.tw/zh-tw/Attractions/Intro/400/">Wisata Kota Taichung</a></li><li><a href="https://tonightmarkets.com/cities/taichung/night-markets">Jadwal pengunjung · Tonight Markets</a></li><li><a href="https://www.linego.me/news/1819">Jam, kuliner dan transportasi · LINE GO</a></li><li><a href="https://citybus-free.taichung.gov.tw/driving-map?goback=1&amp;route=35">Rute bus 35 · Kota Taichung</a></li><li><a href="https://travel.taichung.gov.tw/zh-tw/Multimedia/MrtMap">Akses MRT · Wisata Kota Taichung</a></li></ul></details>
+</article>
+<article>
+<h2>Zhongxiao <span lang="zh-Hant">忠孝路夜市</span></h2>
+<p>Zhōngxiào Lù Yèshì · <span lang="zh-Hant">臺中市南區忠孝路181號附近</span></p>
+<p><strong>Setiap hari · 15.00–23.00 (perkiraan)</strong></p>
+<p>Sepanjang Jalan Zhongxiao, kedai makan dan kios minuman menjadi daya tarik utamanya. Pilihan praktis untuk makan malam singkat dekat stasiun.</p><p>Jam lapak diperkirakan 15.00–23.00, sedangkan izin kota mencakup 14.00–02.00. Tidak semua kedai berjualan hingga dini hari.</p>
+<h3>Jajanan khas</h3><ul><li>Ketan kukus cetak · <span lang="zh-Hant">筒仔米糕</span> · tǒngzǐ mǐgāo</li><li>Kembang tahu · <span lang="zh-Hant">豆花</span> · dòuhuā</li><li>Sari tebu · <span lang="zh-Hant">甘蔗汁</span> · gānzhè zhī</li></ul>
+<h3>Wisata sekitar</h3><ul><li>Taman Warisan Budaya · <span lang="zh-Hant">文化部文化資產園區</span> · Wénhuàbù Wénhuà Zīchǎn Yuánqū</li><li>Kuil Dewa Kota · <span lang="zh-Hant">臺中城隍廟</span> · Táizhōng Chénghuáng Miào</li></ul>
+<h3>Transportasi dan tips rombongan</h3><p>Naik bus 35 dari 臺中車站（臺灣大道） arah 南區公所. Turun di 臺中國小（臺中路） dan jalan ke Jalan Zhongxiao. Dari Stasiun Taichung juga bisa jalan kaki sekitar 15–20 menit.</p><p>Kendaraan masih melintas di jalan ini. Pilih titik kumpul di satu sisi jalan agar tamu tidak bolak-balik menyeberang.</p>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=24.13018,120.68344">Buka Zhongxiao di Google Maps</a></p>
+<details><summary>Sumber</summary><ul><li><a href="https://www.economic.taichung.gov.tw/16103/16153/16313/16406/16409/40773/1106083">Izin dan jam resmi · Biro Ekonomi Taichung</a></li><li><a href="https://tonightmarkets.com/cities/taichung/night-markets">Jadwal pengunjung · Tonight Markets</a></li><li><a href="https://travel.taichung.gov.tw/zh-tw/tourist/tour/1113">Kuliner dan wisata · Pemkot</a></li><li><a href="https://citybus-free.taichung.gov.tw/driving-map?goback=2&amp;route=35">Rute bus 35 · Kota Taichung</a></li><li><a href="https://insidetaichung.com/zh-tw/things-to-do/night-markets/">Jalan kaki · Inside Taichung</a></li><li><a href="https://data.bluezz.tw/c.php?id=37020">Lokasi · Bluezz</a></li></ul></details>
+</article>
+<article>
+<h2>Hanxi <span lang="zh-Hant">旱溪夜市</span></h2>
+<p>Hànxī Yèshì · <span lang="zh-Hant">臺中市東區旱溪東路一段與振興路口</span></p>
+<p><strong>Selasa, Kamis, Jumat, Sabtu · 17.00–00.00 (perkiraan)</strong></p>
+<p>Pasar lapangan dengan lorong jajanan dan permainan keluarga. Mulai di barisan makanan dekat pintu masuk, lalu lanjutkan ke area permainan.</p><p>Hari operasi konsisten. Izin kota mencantumkan 16.00–00.00, sedangkan rute wisata kota menyebut 17.00–01.00. Panduan ini memakai irisan keduanya. Konfirmasi jika datang lebih awal atau menjelang tutup.</p>
+<h3>Jajanan khas</h3><ul><li>Lumpia renyah · <span lang="zh-Hant">酥皮春捲</span> · sūpí chūnjuǎn</li><li>Cumi panggang · <span lang="zh-Hant">烤魷魚</span> · kǎo yóuyú</li><li>Es nanas · <span lang="zh-Hant">鳳梨冰</span> · fènglí bīng</li></ul>
+<h3>Wisata sekitar</h3><ul><li>Kuil Lecheng · <span lang="zh-Hant">樂成宮</span> · Lèchéng Gōng</li><li>Bekas kantor perusahaan gula · <span lang="zh-Hant">帝國製糖廠臺中營業所</span> · Dìguó Zhìtángchǎng Táizhōng Yíngyèsuǒ</li></ul>
+<h3>Transportasi dan tips rombongan</h3><p>Naik bus 89 dari 臺中車站（復興路） ke 旱溪東振興路口. Pilihan lain adalah taksi dari Stasiun Taichung ke persimpangan Hanxi East dan Zhenxing.</p><p>Pasar berada di ruang terbuka. Saat hujan, cek pengumuman penyelenggara sebelum mengarahkan rombongan ke sini.</p>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=24.1343,120.70073">Buka Hanxi di Google Maps</a></p>
+<details><summary>Sumber</summary><ul><li><a href="https://www.economic.taichung.gov.tw/16103/16153/16313/16406/16409/40773/1008275">Izin dan jam resmi · Biro Ekonomi Taichung</a></li><li><a href="https://travel.taichung.gov.tw/zh-tw/tourist/tour/1094">Rute wisata dan jam malam · Pemkot</a></li><li><a href="https://www.linego.me/news/6340">Kuliner dan akses · LINE GO</a></li><li><a href="https://citybus-free.taichung.gov.tw/driving-map?goback=1&amp;route=89">Rute bus 89 · Kota Taichung</a></li><li><a href="https://www.openstreetmap.org/node/4142567490">Lokasi · OpenStreetMap</a></li></ul></details>
+</article>
+<article>
+<h2>Daqing <span lang="zh-Hant">大慶夜市</span></h2>
+<p>Dàqìng Yèshì · <span lang="zh-Hant">臺中市南區建國南路一段208號</span></p>
+<p><strong>Rabu, Jumat, Sabtu, Minggu · 17.00–00.00 </strong></p>
+<p>Kios makanan mengelilingi area permainan di bagian tengah. Mudah dibagi menjadi dua sesi untuk keluarga yang ingin makan lalu bermain.</p><p>Kantor Distrik Selatan mencatat Rabu, Jumat, Sabtu dan Minggu pukul 17.00–00.00. Izin mencakup Senin juga, pukul 16.00–02.00. Senin tidak masuk filter karena kegiatan lapak belum terkonfirmasi.</p>
+<h3>Jajanan khas</h3><ul><li>Roti isi daging babi · <span lang="zh-Hant">肉夾饃</span> · ròujiāmó</li><li>Bola ubi · <span lang="zh-Hant">地瓜球</span> · dìguā qiú</li><li>Tahu bawang putih · <span lang="zh-Hant">蒜香豆干</span> · suànxiāng dòugān</li></ul>
+<h3>Wisata sekitar</h3><ul><li>Kuil leluhur keluarga Lin · <span lang="zh-Hant">林氏宗廟</span> · Línshì Zōngmiào</li><li>Kuil Dewa Kota · <span lang="zh-Hant">臺中城隍廟</span> · Táizhōng Chénghuáng Miào</li></ul>
+<h3>Transportasi dan tips rombongan</h3><p>Naik kereta TRA atau MRT jalur hijau ke 大慶 Daqing. Sisihkan sekitar 10–15 menit jalan kaki ke pasar. Untuk tamu dengan mobilitas terbatas, pesan taksi ke alamat pasar.</p><p>Ada toilet di kedua ujung area pasar. Sebutkan pintu di sisi mana saat menetapkan titik kumpul.</p>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=24.12283,120.65571">Buka Daqing di Google Maps</a></p>
+<details><summary>Sumber</summary><ul><li><a href="https://www.south.taichung.gov.tw/831936/2412251/2829165/2829184">Jadwal pengunjung · Distrik Selatan</a></li><li><a href="https://www.economic.taichung.gov.tw/1338209/post">Izin dan jam resmi · Biro Ekonomi Taichung</a></li><li><a href="https://nightmarket.tw/zh-tw/markets/daqing-night-market/">Jajanan dan jam · Nightmarket.tw</a></li><li><a href="https://travel.taichung.gov.tw/zh-tw/Multimedia/MrtMap">Akses MRT · Wisata Kota Taichung</a></li><li><a href="https://www.openstreetmap.org/way/1098244728">Lokasi · OpenStreetMap</a></li></ul></details>
+</article>
+<article>
+<h2>Zhonghua <span lang="zh-Hant">中華路夜市</span></h2>
+<p>Zhōnghuá Lù Yèshì · <span lang="zh-Hant">臺中市中區中華路一段</span></p>
+<p><strong>Setiap hari · 17.00–04.00 (perkiraan)</strong></p>
+<p>Di salah satu kawasan pasar malam lama Taichung ini, beberapa keluarga sudah berjualan selama beberapa generasi. Cocok untuk mencicipi hidangan tradisional.</p><p>Izin kota berlaku 16.00–04.00. Panduan Mandarin menyebut banyak kios mulai pukul 17.00 dan sebagian bertahan hingga 04.00. Versi Inggris berakhir pukul 00.00. Pastikan langsung jika ingin makan selepas tengah malam.</p>
+<h3>Jajanan khas</h3><ul><li>Tahu fermentasi · <span lang="zh-Hant">臭豆腐</span> · chòu dòufu</li><li>Bubur gurih · <span lang="zh-Hant">鹹粥</span> · xián zhōu</li><li>Sari prem asam · <span lang="zh-Hant">酸梅汁</span> · suānméi zhī</li></ul>
+<h3>Wisata sekitar</h3><ul><li>Tepi Sungai Liuchuan · <span lang="zh-Hant">柳川水岸</span> · Liǔchuān Shuǐàn</li><li>Taman Taichung · <span lang="zh-Hant">臺中公園</span> · Táizhōng Gōngyuán</li></ul>
+<h3>Transportasi dan tips rombongan</h3><p>Bus 300 dari peron A Stasiun Taichung berhenti di 臺灣大道中華路口. Jalan ke arah utara di Zhonghua Road. Alternatifnya, berjalan dari kawasan Sungai Liuchuan.</p><p>Kios tersebar di beberapa ruas. Bagikan lokasi satu kedai atau persimpangan sebagai tempat bertemu kembali.</p>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=24.14429,120.67566">Buka Zhonghua di Google Maps</a></p>
+<details><summary>Sumber</summary><ul><li><a href="https://www.economic.taichung.gov.tw/1027270/post">Izin dan jam resmi · Biro Ekonomi Taichung</a></li><li><a href="https://travel.taichung.gov.tw/zh-tw/Attractions/Intro/36/">Wisata Kota Taichung</a></li><li><a href="https://travel.taichung.gov.tw/en/attractions/intro/864">Jam versi Inggris · Wisata Kota Taichung</a></li><li><a href="https://citybus-free.taichung.gov.tw/driving-map?goback=2&amp;route=300">Rute bus 300 · Kota Taichung</a></li><li><a href="https://data.bluezz.tw/c.php?id=37053">Lokasi · Bluezz</a></li></ul></details>
+</article>
+<article>
+<h2>Zongzhan <span lang="zh-Hant">總站夜市</span></h2>
+<p>Zǒngzhàn Yèshì · <span lang="zh-Hant">臺中市北屯區敦富路與敦富一街口</span></p>
+<p><strong>Senin, Rabu, Jumat, Sabtu, Minggu · 17.00–00.00 (perkiraan)</strong></p>
+<p>Pasar dengan wahana dan permainan anak, dekat MRT. Pilihan praktis untuk keluarga yang menginap di sepanjang jalur hijau.</p><p>WeKenGo mencantumkan 17.00–00.00, sementara izin kota berlaku pukul 16.00–01.00. Kios bisa buka bertahap.</p>
+<h3>Jajanan khas</h3><ul><li>Wafel gelembung · <span lang="zh-Hant">雞蛋仔</span> · jīdànzǎi</li><li>Bola ubi · <span lang="zh-Hant">地瓜球</span> · dìguā qiú</li><li>Sate pedas lada Sichuan · <span lang="zh-Hant">麻辣串</span> · málà chuàn</li></ul>
+<h3>Wisata sekitar</h3><ul><li>Taman Nanxing · <span lang="zh-Hant">南興公園</span> · Nánxīng Gōngyuán</li><li>Taman Ekologi Xindu · <span lang="zh-Hant">新都生態公園</span> · Xīndū Shēngtài Gōngyuán</li></ul>
+<h3>Transportasi dan tips rombongan</h3><p>Naik MRT jalur hijau ke Jiùshè 舊社. Pasar sekitar 3 menit berjalan kaki di Dunfu Road. Alternatif bus kota 72 atau 77.</p><p>Ingatkan peserta untuk turun di Jiùshè 舊社. Nama pasar sering membuat pengunjung mengira stasiun terdekat adalah Beitun Main Station.</p>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=24.184448,120.708232">Buka Zongzhan di Google Maps</a></p>
+<details><summary>Sumber</summary><ul><li><a href="https://www.economic.taichung.gov.tw/1753296/post">Izin dan jam resmi · Biro Ekonomi Taichung</a></li><li><a href="https://www.wekengo.tw/event/lcwziG/zong-zhan-ye-shi">Jadwal pengunjung · WeKenGo</a></li><li><a href="https://travel.taichung.gov.tw/zh-tw/Multimedia/MrtMap">Akses MRT · Wisata Kota Taichung</a></li><li><a href="https://ajtravel.tw/zongzhan-nightmarket/">Jajanan · AJ Travel</a></li></ul></details>
+</article>
+<article>
+<h2>Donghai <span lang="zh-Hant">東海別墅夜市</span></h2>
+<p>Dōnghǎi Biéshù Yèshì · <span lang="zh-Hant">臺中市龍井區新興路9號</span></p>
+<p><strong>Setiap hari · 17.00–23.00 (perkiraan)</strong></p>
+<p>Di sebelah barat kampus Tunghai, jalan kecil Xinxing dipenuhi kedai mahasiswa. Salah satu jajanan khasnya ialah ceker ayam berbumbu yang disajikan dingin.</p><p>Toko menentukan jam sendiri. Tonight Markets mencatat 14.00–23.00, WeKenGo mencatat 17.00–00.00. Rentang pukul 17.00–23.00 dipakai untuk merencanakan kunjungan.</p>
+<h3>Jajanan khas</h3><ul><li>Ceker ayam dingin · <span lang="zh-Hant">雞腳凍</span> · jījiǎo dòng</li><li>Bakpao Fuzhou · <span lang="zh-Hant">福州包子</span> · Fúzhōu bāozi</li><li>Roti kukus isi babi · <span lang="zh-Hant">刈包</span> · guàbāo</li></ul>
+<h3>Wisata sekitar</h3><ul><li>Kapel Luce, Universitas Tunghai · <span lang="zh-Hant">東海大學路思義教堂</span> · Dōnghǎi Dàxué Lùsīyì Jiàotáng</li><li>Jalan Seni Donghai · <span lang="zh-Hant">東海藝術街</span> · Dōnghǎi Yìshù Jiē</li></ul>
+<h3>Transportasi dan tips rombongan</h3><p>Naik bus 300 dari peron A Stasiun Taichung dan turun di 東海別墅（專用道）. Jalan kaki ke Xinxing Road 新興路 atau naik taksi langsung ke mulut jalan.</p><p>Jalan Xinxing sempit. Tentukan tempat berkumpul di luar gang dan biarkan tamu menjelajah dalam kelompok kecil.</p>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=24.1815,120.59262">Buka Donghai di Google Maps</a></p>
+<details><summary>Sumber</summary><ul><li><a href="https://travel.taichung.gov.tw/zh-tw/Attractions/Intro/849/">Wisata Kota Taichung</a></li><li><a href="https://travel.taichung.gov.tw/zh-tw/tourist/tour/845">Rute kuliner · Wisata Kota Taichung</a></li><li><a href="https://tonightmarkets.com/cities/taichung/night-markets">Jadwal pengunjung · Tonight Markets</a></li><li><a href="https://wekengo.tw/event/6Z1Vgx/dong-hai-bie-shu-ye-shi">Jam dan kuliner · WeKenGo</a></li><li><a href="https://citybus-free.taichung.gov.tw/driving-map?goback=2&amp;route=300">Rute bus 300 · Kota Taichung</a></li></ul></details>
+</article>
+<article>
+<h2>Yatan <span lang="zh-Hant">大雅雅潭夜市</span></h2>
+<p>Dàyǎ Yǎtán Yèshì · <span lang="zh-Hant">臺中市大雅區雅潭路四段，近雅環路一段</span></p>
+<p><strong>Rabu, Jumat, Sabtu, Minggu · 17.30–23.30 (perkiraan)</strong></p>
+<p>Pasar lapangan di sebelah utara pusat kota. Pilihan setelah berkunjung ke Daya, terutama untuk camilan panggang dan permainan.</p><p>Liputan lokal mencatat pukul 17.30–23.30 dan izin kota mencakup 16.00–01.00. Nomor jalan berbeda antarsumber. Gunakan nama pasar dan cek titik turun sebelum berangkat.</p>
+<h3>Jajanan khas</h3><ul><li>Panekuk daun bawang · <span lang="zh-Hant">蔥油餅</span> · cōngyóubǐng</li><li>Ayam panggang arang · <span lang="zh-Hant">碳烤雞排</span> · tànkǎo jīpái</li><li>Sate gaya Xinjiang · <span lang="zh-Hant">新疆烤肉串</span> · Xīnjiāng kǎoròuchuàn</li></ul>
+<h3>Wisata sekitar</h3><ul><li>Kawasan belanja Xuefu · <span lang="zh-Hant">大雅學府商圈</span> · Dàyǎ Xuéfǔ Shāngquān</li><li>Taman Zhongke di Daya · <span lang="zh-Hant">大雅中科公園</span> · Dàyǎ Zhōngkē Gōngyuán</li></ul>
+<h3>Transportasi dan tips rombongan</h3><p>Bus 61 arah 大雅 berangkat dari 臺中車站（臺灣大道）. Turun di 雅環雅潭路口, lalu jalan ke pasar. Bila waktu sempit, bandingkan dengan taksi.</p><p>Bagikan nama lengkap 大雅雅潭夜市 kepada pengemudi. Titik pasar di peta bersifat perkiraan.</p>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=24.221292,120.65384">Buka Yatan di Google Maps</a></p>
+<details><summary>Sumber</summary><ul><li><a href="https://www.economic.taichung.gov.tw/16103/16153/16313/16406/16409/40773/2913201">Izin dan jam resmi · Biro Ekonomi Taichung</a></li><li><a href="https://shin.tw/daya-nightmarket/">Jam dan jajanan · 阿新筆記</a></li><li><a href="https://wekengo.tw/event/k8b9KT/da-ya-ya-tan-ye-shi">Peta kawasan · WeKenGo</a></li><li><a href="https://travel.taichung.gov.tw/file/1726/#page=2">Peta wisata Daya · Pemkot</a></li><li><a href="https://citybus-free.taichung.gov.tw/driving-map?goback=1&amp;route=61">Rute bus 61 · Kota Taichung</a></li></ul></details>
+</article>
+</section>
+</body></html>
