@@ -1,0 +1,80 @@
+name: Build roof guardian illustrated PDF
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/roof-guardian-pdf.yml'
+      - 'binatang-penjaga-atap-istana/index.html'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install requests beautifulsoup4 pillow playwright pymupdf
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y fonts-noto-cjk
+      - name: Download photographs and print same HTML
+        run: |
+          python - <<'PY'
+          import pathlib, requests, hashlib, io
+          from bs4 import BeautifulSoup
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          import fitz
+          p=pathlib.Path("binatang-penjaga-atap-istana")
+          html=p/"index.html"
+          soup=BeautifulSoup(html.read_text(),"html.parser")
+          assets=p/"images"
+          assets.mkdir(exist_ok=True)
+          for img in soup.find_all("img"):
+              url=img["src"]
+              if not url.startswith("https://"):
+                  continue
+              ref=img.find_parent("a")
+              headers={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36","Accept":"image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8"}
+              if ref and ref.get("href"): headers["Referer"]=ref["href"]
+              r=requests.get(url,headers=headers,timeout=35)
+              r.raise_for_status()
+              im=Image.open(io.BytesIO(r.content))
+              im.verify()
+              im=Image.open(io.BytesIO(r.content)).convert("RGB")
+              name=hashlib.sha256(url.encode()).hexdigest()[:16]+".jpg"
+              im.save(assets/name,quality=94)
+              img["src"]="images/"+name
+              img["loading"]="eager"
+          for img in soup.find_all("img"):
+              assert (p/img["src"]).is_file(), img["src"]
+          html.write_text(str(soup))
+          pdf=p/"binatang-penjaga-atap-istana.pdf"
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch()
+              page=browser.new_page()
+              page.goto(html.resolve().as_uri(),wait_until="networkidle")
+              page.evaluate("document.fonts.ready")
+              missing=page.locator("img").evaluate_all("(imgs)=>imgs.filter(i=>!i.complete||i.naturalWidth===0).map(i=>i.src)")
+              assert not missing, missing
+              page.pdf(path=str(pdf),print_background=True,prefer_css_page_size=True)
+              browser.close()
+          d=fitz.open(pdf)
+          assert len(d)>0 and sum(len(page.get_images()) for page in d)>=11
+          print("PDF pages:",len(d),"embedded image references:",sum(len(page.get_images()) for page in d))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: roof-guardian-guide
+          path: binatang-penjaga-atap-istana/
+      - name: Commit verified outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add binatang-penjaga-atap-istana/
+          if ! git diff --cached --quiet; then
+            git commit -m "Embed verified roof guardian photos and matching PDF"
+            git push origin HEAD:main
+          fi
