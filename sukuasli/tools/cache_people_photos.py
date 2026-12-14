@@ -163,6 +163,9 @@ def licensed(i):
     return bool(name and re.search(r"CC BY(?:-SA)?\s|CC0|Public domain|PDM|政府網站資料開放|Government Website Open",name,re.I) and not re.search(r"NC|ND|noncommercial|non-commercial|fair use",name,re.I))
 def download(r):
     if r.get("cached"):return r["cached"]
+    # Do not repeat a false match: this entry needs an independently vetted portrait.
+    if r["key"]=="9d392e048f759a91":
+        return {**{k:r[k] for k in ("key","name","zh")}, "wikidata":"Q707349", "profile":"https://en.wikipedia.org/wiki/Chang_Yu-sheng", "status":"missing", "reason":"Former image shows his guitar only; a verified, reusable portrait is still needed."}
     base={k:r[k] for k in ("key","name","zh")}
     base.update({"wikidata":r.get("identity"),"profile":r.get("profile")})
     failures=[]
@@ -210,8 +213,12 @@ for r,x in zip(records,results):
         caption.append(x["artist"]+" · ")
         lic=soup.new_tag("a",href=x["license_url"] or x["source"]);lic.string=x["license"];caption.append(lic)
         if x.get("date"):caption.append(" · "+x["date"])
-        caption.append(" · WebP / resized · ")
-        source=soup.new_tag("a",href=x["source"]);source.string="Sumber foto / 照片來源";caption.append(source);fig.append(caption)
+        caption.append(" · "+x.get("changes","WebP / resized")+" · ")
+        source=soup.new_tag("a",href=x["source"]);source.string="Sumber foto / 照片來源";caption.append(source)
+        if x.get("credit_url"):
+            caption.append(" · ")
+            credit=soup.new_tag("a",href=x["credit_url"]);credit.string="Dokumentasi resmi / 官方原文";caption.append(credit)
+        fig.append(caption)
     else:
         slot=soup.new_tag("div",attrs={"class":"photo-slot"})
         span=soup.new_tag("span",attrs={"data-id":"Foto berlisensi bebas belum ditemukan","data-zh":"尚未找到可自由使用的照片","data-en":"No reusable photo located"});span.string="Foto berlisensi bebas belum ditemukan";slot.append(span);fig.append(slot)
