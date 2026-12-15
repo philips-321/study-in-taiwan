@@ -17,9 +17,9 @@ with sync_playwright() as pw:
         if OFFLINE:
             # Chromium may have an administrator policy blocking all URL navigation.
             # Render the exact source offline; storage and clipboard are test doubles on the opaque origin.
-            html=(ROOT/'index.html').read_text(); html=html.replace('<link rel="stylesheet" href="styles.css">','<style>'+(ROOT/'styles.css').read_text()+'</style>')
+            html=(ROOT/'index.html').read_text(); html=html.replace('<link rel="stylesheet" href="styles.css?v=20261215-2">','<style>'+(ROOT/'styles.css').read_text()+'</style>')
             for name in ['translations.js','rotation.js','storage.js','export.js','live.js','live-ui.js','app.js']:
-                html=html.replace('<script src="'+name+'"></script>','<script>'+(ROOT/name).read_text().replace('</script','<\\/script')+'</script>')
+                html=html.replace('<script src="'+name+'?v=20261215-2"></script>','<script>'+(ROOT/name).read_text().replace('</script','<\\/script')+'</script>')
             shim="<script>window.__memory="+json.dumps(memory or {})+"; Object.defineProperty(window,'localStorage',{value:{getItem:k=>window.__memory[k]??null,setItem:(k,v)=>window.__memory[k]=String(v),removeItem:k=>delete window.__memory[k]}});Object.defineProperty(navigator,'clipboard',{value:{writeText:async v=>window.__clip=v,readText:async()=>window.__clip}});</script>"
             q.set_content(html.replace('<body>','<body>'+shim,1),wait_until='load')
         else:q.goto(URL,wait_until='networkidle')
@@ -45,7 +45,7 @@ with sync_playwright() as pw:
     assert page.locator('#clock').inner_text()=='30:00'
     page.screenshot(path=ART/'desktop.png',full_page=True)
     for loc in ['ko','ja','zh','id','en']:
-        select('locale',loc); assert get('Array.from(document.querySelectorAll("[data-i]")).every(e=>e.id==="add"||e.id==="fullscreen"||e.textContent===I18n.translate(locale,e.dataset.i))')
+        select('locale',loc); assert get('Array.from(document.querySelectorAll("[data-i]")).every(e=>e.id==="add"||e.id==="fullscreen"||(I18n.dict[e.dataset.i]&&e.textContent!==e.dataset.i&&e.textContent===I18n.translate(locale,e.dataset.i)))')
         assert page.locator('#locale').input_value()==loc
         assert get('document.documentElement.lang')==('zh-Hant' if loc=='zh' else loc)
     print('PASS: default schedule, no repeated pair, five locales')

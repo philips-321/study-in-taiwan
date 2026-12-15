@@ -10,9 +10,9 @@ with sync_playwright() as pw:
     errors=[]
     def open_page(memory=None):
         p=ctx.new_page();p.on('pageerror',lambda e:errors.append(str(e)));p.on('dialog',lambda d:d.accept());p.clock.install()
-        html=(ROOT/'index.html').read_text().replace('<link rel="stylesheet" href="styles.css">','<style>'+(ROOT/'styles.css').read_text()+'</style>')
+        html=(ROOT/'index.html').read_text().replace('<link rel="stylesheet" href="styles.css?v=20261215-2">','<style>'+(ROOT/'styles.css').read_text()+'</style>')
         for n in ['translations.js','rotation.js','storage.js','export.js','live.js','live-ui.js','app.js']:
-            html=html.replace('<script src="'+n+'"></script>','<script>'+(ROOT/n).read_text().replace('</script','<\\/script')+'</script>')
+            html=html.replace('<script src="'+n+'?v=20261215-2"></script>','<script>'+(ROOT/n).read_text().replace('</script','<\\/script')+'</script>')
         shim='<script>window.__memory='+json.dumps(memory or {})+';Object.defineProperty(window,"localStorage",{value:{getItem:k=>window.__memory[k]??null,setItem:(k,v)=>window.__memory[k]=String(v),removeItem:k=>delete window.__memory[k]}});</script>'
         p.set_content(html.replace('<body>','<body>'+shim,1),wait_until='load');p.locator('#groups .seat').last.wait_for();return p
     page=open_page();get=lambda js:page.evaluate(js);loc=lambda id:page.locator('#'+id);click=lambda id:loc(id).click();select=lambda id,v:loc(id).select_option(str(v));fill=lambda id,v:loc(id).fill(str(v))
@@ -41,7 +41,7 @@ with sync_playwright() as pw:
     assert get('L.validateRounds(state.rounds,state.people,state.settings)') and get('state.rounds[0]')==before[0]
     print('PASS: delayed/immediate attendance, arrivals/return, extra tables/waiting, locks/manual move, undo/redo, timer and history')
     for lang in ['ko','ja','zh','id','en']:
-        select('locale',lang);assert get('Array.from(document.querySelectorAll("#livePanel [data-i]")).every(e=>e.textContent===t(e.dataset.i))')
+        select('locale',lang);assert get('Array.from(document.querySelectorAll("#livePanel [data-i]")).every(e=>I18n.dict[e.dataset.i]&&e.textContent!==e.dataset.i&&e.textContent===t(e.dataset.i))')
     page.screenshot(path=ART/'desktop-live.png',full_page=True)
     # Real PNG download of variable table counts and session export/import.
     with page.expect_download() as d:click('pngAll')
