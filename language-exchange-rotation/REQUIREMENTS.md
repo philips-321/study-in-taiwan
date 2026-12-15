@@ -24,3 +24,9 @@ Source: owner specification, 2026-12-15. Responsive static app at `/language-exc
 - Deployment/production reachability must be checked independently after commit; a commit alone is not proof of live publication.
 
 Design choice: deterministic local application, no AI; no costly dependencies or external resources. Bounds: 250 participants, 100 tables and rounds, 10 MiB imports. The Korean reference screenshot was not present in the current request; use explicit cream/rounded-card/color specifications rather than inventing screenshot details.
+
+## Live attendance extension (2026-12-15)
+
+Implemented optional live mode with active/not arrived/temporarily away/left statuses, arrival/return events with timestamps, current/next/manual application, automatic future regeneration, historical encounter pairs, optional extra tables and waiting list, manual moves and current table locks, bounded current-round undo/redo, five localized interfaces, session/JSON compatibility and variable-table PNG output. Completed-round assignments and elapsed timer are retained. Existing fixed-roster functionality remains the default. Live mode does not rewind completed time; prior rounds remain available in the viewer. Current-round manual seating can be uneven; regenerated future rounds remain balanced. See README for capacity, history and export semantics.
+
+Validation: Node legacy rotation tests and new dynamic roster tests; Chromium legacy regression plus live attendance test (20→21→22, fixed-capacity waitlist, current/completed round preservation, timer continuity, undo/redo, manual seating, table locking, five languages, real PNG/JSON downloads, simulated storage reload, pending safety and responsive viewport). Native-origin/deployment verification remains separate.

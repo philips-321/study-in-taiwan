@@ -18,7 +18,7 @@ with sync_playwright() as pw:
             # Chromium may have an administrator policy blocking all URL navigation.
             # Render the exact source offline; storage and clipboard are test doubles on the opaque origin.
             html=(ROOT/'index.html').read_text(); html=html.replace('<link rel="stylesheet" href="styles.css">','<style>'+(ROOT/'styles.css').read_text()+'</style>')
-            for name in ['translations.js','rotation.js','storage.js','export.js','app.js']:
+            for name in ['translations.js','rotation.js','storage.js','export.js','live.js','live-ui.js','app.js']:
                 html=html.replace('<script src="'+name+'"></script>','<script>'+(ROOT/name).read_text().replace('</script','<\\/script')+'</script>')
             shim="<script>window.__memory="+json.dumps(memory or {})+"; Object.defineProperty(window,'localStorage',{value:{getItem:k=>window.__memory[k]??null,setItem:(k,v)=>window.__memory[k]=String(v),removeItem:k=>delete window.__memory[k]}});Object.defineProperty(navigator,'clipboard',{value:{writeText:async v=>window.__clip=v,readText:async()=>window.__clip}});</script>"
             q.set_content(html.replace('<body>','<body>'+shim,1),wait_until='load')

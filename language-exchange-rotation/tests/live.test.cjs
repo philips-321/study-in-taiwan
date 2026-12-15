@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),R=require('../rotation.js'),L=require('../live.js');
+const settings={duration:120,interval:30,tables:5,max:4,priority:'balanced'};
+const people=Array.from({length:20},(_,i)=>({id:'p'+i,name:'Synthetic '+i,lang:['KR','JP','EN','ZH'][i%4],gender:i%2?'M':'F',secondary:''}));
+const state={settings,people:structuredClone(people),live:{...L.defaults(),enabled:true},rounds:R.generate(people,settings)};
+const frozen=structuredClone(state.rounds[0]),current=structuredClone(state.rounds[1]);L.record(state.live,0,frozen);L.record(state.live,1,current);
+L.setStatus(state,'p0','away',1,1);L.setStatus(state,'p1','left',1,2);
+for(let i=20;i<23;i++)state.people.push({id:'p'+i,name:'New '+i,lang:'JP',gender:'U',secondary:''});
+L.replan(state,2,R);assert.deepEqual(state.rounds[0],frozen);assert.deepEqual(state.rounds[1],current);assert.equal(state.rounds[2].length,6);assert.equal(state.rounds[2].flat().length,21);assert(!state.rounds[2].flat().includes('p0'));assert(L.validateRounds(state.rounds,state.people,settings));
+L.immediate(state,1,R,true);assert.deepEqual(state.rounds[0],frozen);assert.equal(state.rounds[1].flat().length,21);assert.equal(state.rounds[1].length,6);for(let j=0;j<current.length;j++)for(const id of current[j])if(!['p0','p1'].includes(id))assert(state.rounds[1][j].includes(id));assert(L.historyBefore(state,2)[1].length>=30);
+L.setStatus(state,'p0','active',1,3);L.immediate(state,1,R,true);assert.equal(state.rounds[1].flat().length,22);assert.equal(state.live.events.at(-1).kind,'returned');
+state.live.autoTables=false;L.replan(state,2,R);assert.equal(state.rounds[2].flat().length,20);assert.equal(L.roster(state).waiting.length,2);assert.equal(state.rounds[2].length,5);assert(L.validateRounds(state.rounds,state.people,settings));
+state.live.lockRound=1;state.live.locks=[0];const id=state.rounds[1][1][0];assert.throws(()=>L.move(state,1,id,0,R,true),/liveMoveError/);assert.deepEqual(JSON.parse(JSON.stringify(L.normalize(state.live,state.people,settings))),JSON.parse(JSON.stringify(state.live)));assert(L.stats(state,R).repeat>=0);
+const broken=structuredClone(state.rounds);broken[1][0].push(broken[1][1][0]);assert(!L.validateRounds(broken,state.people,settings));
+console.log('PASS: 20→21→22 participants, historical round preservation, no duplicate seats, immediate seating stability, return, fixed-capacity waiting list, locks and JSON.');

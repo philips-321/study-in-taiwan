@@ -144,5 +144,46 @@ FR|French|프랑스어|フランス語|法語|Prancis
 DE|German|독일어|ドイツ語|德語|Jerman
 ES|Spanish|스페인어|スペイン語|西班牙語|Spanyol
 OTHER|Other|기타|その他|其他|Lainnya
+liveEyebrow|LIVE EVENT|실시간 행사|ライブイベント|即時活動|ACARA LANGSUNG
+liveTitle|Live attendance|실시간 출석|リアルタイム出席|即時出席管理|Kehadiran langsung
+liveEnable|Enable live mode|실시간 모드 활성화|ライブモードを有効化|啟用即時模式|Aktifkan mode langsung
+liveIntro|Manage arrivals and departures without resetting the timer or completed rounds.|타이머와 완료된 라운드를 초기화하지 않고 출입을 관리하세요.|タイマーや終了済みラウンドをリセットせずに参加・退出を管理します。|管理遲到與提早離場，不重設計時器或已完成的輪次。|Kelola kedatangan dan kepulangan tanpa mereset timer atau ronde selesai.
+liveApply|Apply attendance changes|출석 변경 적용|出席変更の適用|套用出席變更|Terapkan perubahan kehadiran
+liveNext|Next round|다음 라운드|次のラウンド|下一輪|Ronde berikutnya
+liveNow|Immediately|즉시|すぐに|立即|Langsung
+liveManual|Manual seating|수동 배치|手動席配置|手動安排座位|Atur tempat duduk manual
+liveAutoTables|Allow extra tables if available|가능하면 추가 테이블 허용|空きがあれば卓を追加|有空間時允許加桌|Izinkan meja tambahan jika tersedia
+liveAutoBalance|Automatically regenerate future rounds|이후 라운드 자동 재배치|以降のラウンドを自動再配置|自動重新安排後續輪次|Atur ulang ronde berikutnya otomatis
+liveApplyNow|Apply now|지금 적용|今すぐ適用|立即套用|Terapkan sekarang
+liveApplyFuture|Update future rounds|이후 라운드 갱신|以降のラウンドを更新|更新後續輪次|Perbarui ronde berikutnya
+liveRebalance|Rebalance current round|현재 라운드 재배치|現在のラウンドを再配置|重新平衡本輪|Seimbangkan ulang ronde ini
+liveUndo|Undo|실행 취소|元に戻す|復原|Batalkan perubahan
+liveRedo|Redo|다시 실행|やり直す|重做|Ulangi perubahan
+liveLock|Lock current tables|현재 테이블 잠금|現在の卓を固定|鎖定本輪桌次|Kunci meja ronde ini
+liveLockHint|Locked tables keep their seats during manual placement. Departures can still be removed; unlock before rebalancing.|잠긴 테이블은 수동 배치 시 자리를 유지합니다. 퇴장은 반영할 수 있으며 재배치 전 잠금을 해제하세요.|固定卓は手動配置で席を維持します。退出者は除外でき、再配置前に固定を解除してください。|鎖定的桌次在手動安排時維持座位；仍可移除離場者，重新平衡前請解鎖。|Meja terkunci mempertahankan kursi saat pengaturan manual. Peserta pulang tetap dapat dikeluarkan; buka kunci sebelum penyeimbangan ulang.
+liveHistory|Attendance history|출석 기록|出席履歴|出席紀錄|Riwayat kehadiran
+liveHint|Add participants in the Participants panel. Current seats remain until the next rotation by default. Extra tables require physical space. Use the round viewer to review completed rounds.|참가자 패널에서 추가하세요. 기본값은 다음 교대까지 현재 자리를 유지합니다. 추가 테이블은 실제 공간이 필요합니다. 완료된 라운드는 보기에서 확인하세요.|参加者パネルで追加します。既定では次の交代まで現在の席を維持します。追加卓には実際の空きが必要です。終了済みラウンドは表示機能で確認できます。|請在參加者區新增人員，預設保留座位至下一輪。加桌需有實際空間，已完成輪次可用輪次檢視回顧。|Tambahkan peserta melalui panel Peserta. Secara default kursi tetap sampai rotasi berikutnya. Meja tambahan memerlukan ruang fisik. Lihat ronde selesai melalui penampil ronde.
+liveCount|Active: {a} / Registered: {n} / Not seated now: {w}|참여 중: {a} / 등록: {n} / 미배정: {w}|参加中：{a} / 登録：{n} / 未着席：{w}|在場：{a} / 登記：{n} / 尚未入座：{w}|Aktif: {a} / Terdaftar: {n} / Belum duduk: {w}
+liveCapacity|Upcoming tables: {n}; seats: {c}|다음 테이블: {n}; 좌석: {c}|次の卓数：{n}、座席：{c}|後續桌數：{n}；座位：{c}|Meja berikutnya: {n}; kursi: {c}
+liveExtra|Requires {n} additional physical tables.|실제 테이블 {n}개 추가 필요.|実際に追加の卓が{n}台必要です。|需要額外 {n} 張實體桌。|Memerlukan {n} meja fisik tambahan.
+liveOverflow|{n} participants exceed capacity and remain on the waiting list.|정원 초과 {n}명은 대기 명단에 남습니다.|定員超過の{n}人は待機リストに残ります。|超出容量的 {n} 人將留在候補名單。|{n} peserta melebihi kapasitas dan masuk daftar tunggu.
+livePending|Changes pending; they will be applied at the next rotation.|변경 대기 중이며 다음 교대 시 적용됩니다.|変更は保留中で次の交代時に適用されます。|變更待套用，下一輪自動生效。|Perubahan tertunda; diterapkan saat rotasi berikutnya.
+liveWaiting|Waiting for a seat|자리 대기|着席待ち|等候入座|Menunggu kursi
+liveStatus|Attendance status|출석 상태|出席状況|出席狀態|Status kehadiran
+liveMove|Move to table|테이블 이동|卓へ移動|移至桌次|Pindah ke meja
+live_active|Active / present|참여 중|参加中|在場|Aktif / hadir
+live_notArrived|Not arrived|미도착|未到着|尚未到場|Belum datang
+live_away|Temporarily away|잠시 자리 비움|一時離席|暫時離席|Keluar sementara
+live_left|Left event|퇴장|退出済み|已離場|Pulang
+liveFinished|The event has finished. Reset to start a new event.|행사가 끝났습니다. 새 행사는 초기화하세요.|イベントが終了しました。新規開始にはリセットしてください。|活動已結束，請重設以開始新活動。|Acara selesai. Reset untuk memulai acara baru.
+livePast|Completed rounds cannot be changed.|완료된 라운드는 변경할 수 없습니다.|終了済みラウンドは変更できません。|已完成的輪次不可變更。|Ronde selesai tidak dapat diubah.
+liveEditLocked|Participant details are locked after the event starts; change attendance instead.|행사 시작 후 참가자 정보는 잠깁니다. 출석 상태를 변경하세요.|開始後は参加者情報を編集できません。出席状況を変更してください。|活動開始後鎖定參加者資料，請改用出席狀態。|Detail peserta terkunci setelah acara dimulai; ubah status kehadiran.
+liveSettingsLocked|Schedule and base capacity are locked during a live event. Use extra tables or reset explicitly.|실시간 행사 중 일정과 기본 정원은 잠깁니다. 추가 테이블을 사용하거나 초기화하세요.|ライブ中は日程と基本定員を固定します。卓を追加するか明示的にリセットしてください。|活動進行中鎖定時程與基本容量，請加桌或明確重設。|Jadwal dan kapasitas dasar terkunci selama acara. Gunakan meja tambahan atau reset secara sengaja.
+liveMoveError|Cannot move to a full or locked table.|가득 찼거나 잠긴 테이블로 이동할 수 없습니다.|満席または固定卓には移動できません。|無法移至已滿或鎖定的桌次。|Tidak bisa pindah ke meja penuh atau terkunci.
+liveUnlockFirst|Unlock current tables before rebalancing.|재배치 전에 현재 테이블 잠금을 해제하세요.|再配置前に現在の卓の固定を解除してください。|重新平衡前請先解鎖本輪桌次。|Buka kunci meja sebelum menyeimbangkan ulang.
+liveDisableConfirm|Disable live mode and reset the arrangement? All registered participants will become active.|실시간 모드를 끄고 배치를 초기화할까요? 모든 등록자가 참여 상태가 됩니다.|ライブモードを無効にして配置をリセットしますか？全登録者が参加状態になります。|停用即時模式並重設分組？所有登記者將恢復在場。|Nonaktifkan mode langsung dan reset susunan? Semua peserta terdaftar menjadi aktif.
+live_arrived|Just arrived|방금 도착|到着したばかり|剛到場|Baru datang
+live_returned|Returned|복귀함|復帰|已返回|Kembali hadir
+liveUpdated|Live arrangement updated. Timer unchanged.|실시간 배치가 갱신되었습니다. 타이머는 유지됩니다.|ライブ配置を更新しました。タイマーは変更していません。|已更新即時安排，計時器不變。|Susunan langsung diperbarui. Timer tidak berubah.
 `;
 const locales=['en','ko','ja','zh','id'],dict=Object.fromEntries(rows.trim().split('\n').map(line=>{const [key,...values]=line.split('|');if(values.length!==5)throw Error('Translation '+key);return[key,values]}));function translate(locale,key,vars={}){const i=locales.indexOf(locale);return (dict[key]?.[i<0?0:i]??key).replace(/\{(\w+)\}/g,(_,k)=>String(vars[k]??''))}root.I18n={locales,dict,translate};})(globalThis);
